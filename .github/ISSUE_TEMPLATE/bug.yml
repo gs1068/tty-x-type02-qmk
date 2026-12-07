@@ -1,0 +1,40 @@
+name: ファームの不具合
+description: ファームが説明どおりに動かない
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        いただいた Issue にはすべて目を通しますが、お返事できないこともあります。
+  - type: input
+    id: version
+    attributes:
+      label: ファームの版
+      description: Releases のタグ（例：v0.1.0）か、組んだコミット
+    validations:
+      required: true
+  - type: dropdown
+    id: usb
+    attributes:
+      label: USB を挿した側
+      options:
+        - 左
+        - 右
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: 何をしたら、何が起きたか
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待したこと
+  - type: input
+    id: host
+    attributes:
+      label: つないだ機器と OS
+      placeholder: MacBook Air / macOS 15

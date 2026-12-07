@@ -1,0 +1,14 @@
+name: 要望
+description: こうなったら便利、という提案
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 欲しいもの
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 困っていること・使いたい場面

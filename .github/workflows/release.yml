@@ -1,0 +1,37 @@
+name: Release
+
+# タグの push ではなく Release の公開で起こす。 下書きを Publish するとタグも同時に作られる
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  build:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build.yml # zizmor: ignore[self-repository] actionlint が $/ を読めない
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: firmware
+          path: firmware
+
+      - name: Attach
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        # GPL はバイナリと一緒にライセンスの全文と表示を渡すことを求める
+        run: |
+          zip -qr licenses.zip LICENSE THIRD_PARTY_NOTICES.md LICENSES
+          gh release upload "$TAG" firmware/*.uf2 THIRD_PARTY_NOTICES.md licenses.zip --repo "$GITHUB_REPOSITORY" --clobber
