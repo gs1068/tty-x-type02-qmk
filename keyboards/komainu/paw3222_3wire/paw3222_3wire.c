@@ -42,13 +42,15 @@ typedef struct {
     uint8_t value;
 } reg_value_t;
 
-// Required after power-up for VDD 2.1-3.6 V; tracking is not guaranteed without it.
+// VDD 2.1-3.6 V では電源を入れるたびに要る。 無いと追従が保証されない
+// clang-format off
 static const reg_value_t tracking_settings[] = {
     {0x2b, 0x6d}, {0x30, 0x2e}, {0x5c, 0xd4}, {REG_BANK, 0x01}, {0x06, 0x14}, {0x31, 0x25}, {0x34, 0xc4},
     {0x36, 0xcc}, {0x37, 0x42}, {0x38, 0x01}, {0x3a, 0x76},     {0x3b, 0x34}, {0x42, 0x39}, {0x43, 0xf2},
     {0x44, 0x39}, {0x45, 0xf0}, {0x46, 0x12}, {0x47, 0x39},     {0x48, 0xe3}, {0x49, 0x48}, {0x4a, 0xd3},
     {0x4b, 0x98}, {0x64, 0x46}, {0x71, 0x28}, {0x72, 0x28},     {REG_BANK, 0x00},
 };
+// clang-format on
 
 const pointing_device_driver_t paw3222_3wire_pointing_device_driver = {
     .init       = paw3222_3wire_init,
@@ -57,8 +59,7 @@ const pointing_device_driver_t paw3222_3wire_pointing_device_driver = {
     .get_cpi    = paw3222_3wire_get_cpi,
 };
 
-// SPI mode 3: SCLK idles high, the host shifts on the falling edge, the sensor samples on the rising edge.
-// 1 us per half period keeps every datasheet minimum (250 ns) and stays under the 2 MHz limit.
+// SPI モード 3。 半周期 1 us でデータシートの最小 250 ns を守り、2 MHz を超えない
 
 static void cs_select(void) {
     gpio_write_pin_low(PAW3222_3WIRE_CS_PIN);
@@ -94,7 +95,7 @@ static uint8_t read_byte(void) {
     return data;
 }
 
-// The host must release SDIO before the sensor drives the first data bit.
+// センサーが最初のビットを出す前に SDIO を放す
 static uint8_t transfer_read(uint8_t addr) {
     write_byte(addr & ~ADDR_WRITE);
     gpio_set_pin_input_high(PAW3222_3WIRE_SDIO_PIN);
@@ -148,7 +149,7 @@ bool paw3222_3wire_force_awake(bool enable) {
     return ((read_reg(REG_OPERATION_MODE) & OPERATION_MODE_SLEEP_MASK) == 0) == enable;
 }
 
-// Without 12-bit mode the high nibbles in Delta_XY_Hi are garbage and get added to every count.
+// 12 ビットにしないと Delta_XY_Hi の上位がごみのまま毎回足される
 static bool load_settings(void) {
     write_reg(REG_WRITE_PROTECT, WRITE_PROTECT_DISABLE);
     update_reg(REG_MOUSE_OPTION, MOUSE_OPTION_XY_12BIT, MOUSE_OPTION_XY_12BIT);
@@ -186,7 +187,7 @@ bool paw3222_3wire_init(void) {
     gpio_set_pin_input_high(PAW3222_3WIRE_MOTION_PIN);
 #endif
 
-    // NCS must be held low for 1 ms after VDD is stable, otherwise the serial port may not come up.
+    // 電源が安定してから NCS を 1 ms 以上 Low にしないと、シリアルが立ち上がらないことがある
     gpio_set_pin_output(PAW3222_3WIRE_CS_PIN);
     gpio_write_pin_low(PAW3222_3WIRE_CS_PIN);
     wait_ms(2);
@@ -229,7 +230,7 @@ report_paw3222_3wire_t paw3222_3wire_read_motion(void) {
     uint8_t dxy_h = transfer_read(REG_DELTA_XY_HI);
     cs_deselect();
 
-    // Delta_XY_Hi: X[11:8] in the high nibble, Y[11:8] in the low nibble.
+    // Delta_XY_Hi は上位 4 ビットが X[11:8]、下位 4 ビットが Y[11:8]
     report.dx = sign_extend_12(((uint16_t)(dxy_h & 0xf0) << 4) | dx);
     report.dy = sign_extend_12(((uint16_t)(dxy_h & 0x0f) << 8) | dy);
     return report;

@@ -1,16 +1,20 @@
-# Junk files
 *.bak
 *.swp
 *~
 .DS_Store
 ._*
 
-# Firmware files
 *.hex
 *.bin
 *.uf2
+build/
 
-# clangd
 compile_commands.json
 .clangd/
 .cache/
+
+__pycache__/
+.venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/

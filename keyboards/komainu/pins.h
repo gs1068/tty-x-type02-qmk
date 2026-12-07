@@ -9,10 +9,8 @@
 #error "komainu: ピンが未定。 keyboards/komainu/pins.h を komainu の基板の生成器の出力で埋めてから、この行を消す"
 
 // マトリクス（左右で違えば MATRIX_ROW_PINS_RIGHT / MATRIX_COL_PINS_RIGHT も）
-#define MATRIX_ROW_PINS \
-    { KOMAINU_TBD }
-#define MATRIX_COL_PINS \
-    { KOMAINU_TBD }
+#define MATRIX_ROW_PINS {KOMAINU_TBD}
+#define MATRIX_COL_PINS {KOMAINU_TBD}
 #define DIODE_DIRECTION KOMAINU_TBD
 
 // 左右をつなぐ全二重シリアル（PIO なのでどの GPIO でも可。 TRRS の中で TX と RX を交差させる）
