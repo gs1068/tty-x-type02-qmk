@@ -1,0 +1,72 @@
+version: "3"
+
+vars:
+  C_FILES:
+    sh: git ls-files --cached --others --exclude-standard '*.c' '*.h' | tr '\n' ' '
+  CHANGED:
+    sh: "{ git diff --name-only --diff-filter=d \"$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)\"; git ls-files --others --exclude-standard; } | sort -u | tr '\\n' ' '"
+  UF2: "{{.ROOT_DIR}}/build/komainu_default.uf2"
+
+tasks:
+  setup:
+    desc: Python の道具を入れ、qmk・ツールチェーン・qmk_firmware へのリンクを確かめる（リンクが無ければ張る）
+    cmds:
+      - uv sync
+      - uv run pre-commit install
+      - uv run python tools/setup.py
+
+  check:
+    desc: 機械で見る決まりを全部（.pre-commit-config.yaml）。 push の前に通す
+    cmds:
+      # --all-files は git にまだ入っていないファイルを見ない
+      - uv run pre-commit run --files $(git ls-files --cached --others --exclude-standard)
+
+  check:changed:
+    desc: main から変えたファイルだけ検査する。 エージェントが作業を終える前に回す
+    cmds:
+      - uv run pre-commit run --files {{.CHANGED}}
+
+  check:update:
+    desc: pre-commit の外のフックの版を上げる
+    cmds:
+      - uv run pre-commit autoupdate
+
+  fmt:
+    desc: C と Python を整形し直す
+    cmds:
+      - uv run clang-format -i {{.C_FILES}}
+      - uv run ruff format
+      - uv run ruff check --fix
+
+  build:
+    desc: qmk.json の組み合わせを組んで build/ に UF2 を出す。 pins.h が未定のあいだは止めた理由を出す
+    cmds:
+      - uv run python tools/build.py
+
+  build:dummy:
+    desc: 仮のピン（tools/dummy_pins.h）で組み、ドライバとキーマップが通るかだけ見る。 qmk_firmware は触らない
+    cmds:
+      - uv run python tools/build.py --dummy
+
+  flash:
+    desc: build/ の UF2 を RPI-RP2 のドライブに書く（qmk flash。 ドライブが出るまで待つ。 出し方は docs/development.md）
+    preconditions:
+      - sh: test -f "{{.UF2}}"
+        msg: "{{.UF2}} が無い（task build）"
+    cmds:
+      - qmk flash "{{.UF2}}"
+
+  test:
+    desc: PAW3222 のドライバを PC の上で、ピンの模型につないで確かめる（tests/paw3222）
+    cmds:
+      - uv run pytest -p no:cacheprovider tests/paw3222 {{.CLI_ARGS}}
+
+  pr:
+    desc: "PR をドラフトで作る。 task pr -- --title 'feat(keymap): …' --body-file <本文>。 Open にするのは確かめ終えてから"
+    cmds:
+      - python3 tools/pr_label.py create {{.CLI_ARGS}}
+
+  repo:settings:
+    desc: GitHub の設定（スカッシュだけ・main の保護・ラベル）と .github/settings/ の違いを出す。 -- --apply で当てる
+    cmds:
+      - uv run python tools/repo_settings.py {{.CLI_ARGS}}
