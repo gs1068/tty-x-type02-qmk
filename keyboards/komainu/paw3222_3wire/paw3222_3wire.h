@@ -1,9 +1,7 @@
 // Copyright 2026 KARAKURI +
 // SPDX-License-Identifier: GPL-2.0-or-later
-//
-// PixArt PAW3222 over its native 3-wire serial port (NCS / SCLK / one shared SDIO),
-// bit-banged on any GPIO. drivers/sensors/paw3222.c needs hardware SPI with MOSI and
-// MISO both wired to SDIO; this one needs a single SDIO pin.
+
+// QMK の drivers/sensors/paw3222.c は MOSI と MISO を両方 SDIO につなぐ。 これは SDIO 1 本を GPIO で読み書きする
 
 #pragma once
 
@@ -35,14 +33,13 @@
 #    endif
 #endif
 
-// Optional: MOTION output (active low). When defined, registers are only read while it is asserted.
-// PAW3222_3WIRE_MOTION_PIN
+// PAW3222_3WIRE_MOTION_PIN を決めると、MOTION が Low のあいだだけレジスタを読む
 
 #ifndef PAW3222_3WIRE_CPI
 #    define PAW3222_3WIRE_CPI 960
 #endif
 
-// Off: the sensor drops into its sleep modes when idle (lower power, slower first count).
+// false: 止まるとセンサーが自分で眠る。 動き出しの 1 回目が遅れる
 #ifndef PAW3222_3WIRE_FORCE_AWAKE
 #    define PAW3222_3WIRE_FORCE_AWAKE false
 #endif

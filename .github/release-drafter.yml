@@ -1,0 +1,42 @@
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+
+categories:
+  - title: "⚠️ 焼き直したあとに作業が要る変更"
+    labels: ["breaking"]
+  - title: "⌨️ 既定のキーマップ"
+    labels: ["keymap"]
+  - title: "✨ 新しい機能"
+    labels: ["enhancement"]
+  - title: "🐛 不具合の修正"
+    labels: ["bug"]
+  - title: "📝 文書"
+    labels: ["documentation"]
+
+exclude-labels: ["chore"]
+
+change-template: "- $TITLE (#$NUMBER)"
+# タイトルの型（`feat(keymap): `）はノートに出さない
+replacers:
+  - search: '/^- [a-z]+(\([^)]*\))?!?: /gm'
+    replace: "- "
+change-title-escapes: '\<*_&'
+no-changes-template: "- 使う人に関わる変更はありません"
+
+version-resolver:
+  major:
+    labels: ["breaking"]
+  minor:
+    labels: ["enhancement", "keymap"]
+  patch:
+    labels: ["bug", "documentation", "chore"]
+  default: patch
+
+# 区分ごとに見出しが付くので、$CHANGES の上に見出しを置かない
+template: |
+  $CHANGES
+
+  ## 焼き方
+
+  `.uf2` はこのページの下の **Assets** にあります。 左右とも同じファイルです。
+  `RPI-RP2` というドライブへ `.uf2` をコピーします。 初めて書くときは USB を挿すだけで出て、2 回目からは NUM レイヤーの `QK_BOOT` で出ます。
