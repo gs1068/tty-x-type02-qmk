@@ -30,7 +30,7 @@ gh pr ready
    | `fix` | 不具合を直した | bug |
    | `docs` | 文書だけ | documentation |
    | `refactor` / `test` / `build` / `ci` / `chore` | 使う人に関わらない | chore（ノートに出ない） |
-   | `(keymap)` | 既定のキーマップを変えた（**`keyboards/komainu/keymaps/` を触ったら必須**） | keymap |
+   | `(keymap)` | 既定のキーマップを変えた（**`keyboards/ttyx/keymaps/` を触ったら必須**） | keymap |
    | 型の後ろに `!` | 焼き直したあとに作業が要る（EEPROM の初期化など） | breaking |
 
 3. **本文は `.github/pull_request_template.md` を写して埋める。** 見出しを消さない

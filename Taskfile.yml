@@ -5,7 +5,7 @@ vars:
     sh: git ls-files --cached --others --exclude-standard '*.c' '*.h' | tr '\n' ' '
   CHANGED:
     sh: "{ git diff --name-only --diff-filter=d \"$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)\"; git ls-files --others --exclude-standard; } | sort -u | tr '\\n' ' '"
-  UF2: "{{.ROOT_DIR}}/build/komainu_default.uf2"
+  UF2: "{{.ROOT_DIR}}/build/ttyx_default.uf2"
 
 tasks:
   setup:

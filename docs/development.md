@@ -6,12 +6,12 @@
 
 | 場所 | 中身 |
 |---|---|
-| `keyboards/komainu/keyboard.json` | 機能・USB・左右の分け方（全二重シリアル・USB を挿した側がマスター）・キーの並び |
-| `keyboards/komainu/config.h` | `keyboard.json` に書けない設定。 ボールは右（`POINTING_DEVICE_RIGHT`） |
-| `keyboards/komainu/pins.h` | 基板の配線で決まる値だけ。 埋めるまで `#error` で止まる |
-| `keyboards/komainu/komainu.c` | QMK のポインティングデバイスと `paw3222_3wire` をつなぐ |
-| `keyboards/komainu/paw3222_3wire/` | PAW3222 を NCS・SCLK・SDIO 1 本で、GPIO から読み書きするドライバ |
-| `keyboards/komainu/keymaps/default/` | 既定のキーマップ |
+| `keyboards/ttyx/keyboard.json` | 機能・USB・左右の分け方（全二重シリアル・USB を挿した側がマスター）・キーの並び |
+| `keyboards/ttyx/config.h` | `keyboard.json` に書けない設定。 ボールは右（`POINTING_DEVICE_RIGHT`） |
+| `keyboards/ttyx/pins.h` | 基板の配線で決まる値だけ。 埋めるまで `#error` で止まる |
+| `keyboards/ttyx/ttyx.c` | QMK のポインティングデバイスと `paw3222_3wire` をつなぐ |
+| `keyboards/ttyx/paw3222_3wire/` | PAW3222 を NCS・SCLK・SDIO 1 本で、GPIO から読み書きするドライバ |
+| `keyboards/ttyx/keymaps/default/` | 既定のキーマップ |
 | `qmk.json` | 組む組み合わせ（External Userspace の決まりの形） |
 | `tools/` | 組む・確かめる道具（`task` から呼ぶ） |
 | `tests/repo/` | リポジトリの決まりの検査（`task check`） |
@@ -20,10 +20,10 @@
 ## 手元で組む
 
 QMK の External Userspace は、キーマップは探すがキーボードの定義は探さない。
-そこで `keyboards/komainu` を qmk_firmware の中へリンクする（`task setup` が張る）。
+そこで `keyboards/ttyx` を qmk_firmware の中へリンクする（`task setup` が張る）。
 
 ```sh
-ln -s "$PWD/keyboards/komainu" "$(qmk env QMK_FIRMWARE)/keyboards/komainu"
+ln -s "$PWD/keyboards/ttyx" "$(qmk env QMK_FIRMWARE)/keyboards/ttyx"
 ```
 
 `task build` は `tools/build.py` を通して、次の環境で `qmk lint --strict` と `qmk compile` を回し、`build/` に UF2 を写す。
@@ -36,20 +36,20 @@ ln -s "$PWD/keyboards/komainu" "$(qmk env QMK_FIRMWARE)/keyboards/komainu"
 
 **ピンが決まるまで `task build` は組まずに止まる。** `pins.h` の `#error` を見て、理由を出して終わる。
 ドライバとキーマップが組めるかだけ見るときは `task build:dummy`。 qmk_firmware を指すリンクの束を一時ディレクトリに作り、
-`pins.h` を `tools/dummy_pins.h` に差し替えた komainu の写しで組む。 qmk_firmware には何も書かない。 UF2 は捨てる。
+`pins.h` を `tools/dummy_pins.h` に差し替えた TTY-X の写しで組む。 qmk_firmware には何も書かない。 UF2 は捨てる。
 
 ## 書く
 
-`task flash` が `qmk flash build/komainu_default.uf2` を呼ぶ。 `RPI-RP2` のドライブが出るまで待って書く。 左右とも同じ UF2。
+`task flash` が `qmk flash build/ttyx_default.uf2` を呼ぶ。 `RPI-RP2` のドライブが出るまで待って書く。 左右とも同じ UF2。
 
 | 状態 | `RPI-RP2` の出し方 |
 |---|---|
 | まだ何も書いていない RP2040 | USB で挿すだけ |
-| komainu のファームが入っている | USB を挿した側で NUM レイヤーの `QK_BOOT`。 **入るのはマスター（USB を挿した側）だけ** |
+| TTY-X のファームが入っている | USB を挿した側で NUM レイヤーの `QK_BOOT`。 **入るのはマスター（USB を挿した側）だけ** |
 
 ## ドライバを確かめる
 
-`task test` は `keyboards/komainu/paw3222_3wire/paw3222_3wire.c` を PC の `cc` でそのまま組み、偽の `gpio.h`・`wait.h` を通して
+`task test` は `keyboards/ttyx/paw3222_3wire/paw3222_3wire.c` を PC の `cc` でそのまま組み、偽の `gpio.h`・`wait.h` を通して
 ピンの模型（`tests/paw3222/fake/fake_sensor.c`）につなぐ。 模型は SCLK の上げ下げを読んで PAW3222 のレジスタを読み書きし、次を見張る。
 
 | 見張ること | 決まり |
@@ -73,7 +73,7 @@ ln -s "$PWD/keyboards/komainu" "$(qmk env QMK_FIRMWARE)/keyboards/komainu"
 
 | 症状 | 原因 | 直し方 |
 |---|---|---|
-| `qmk compile -kb komainu` が「キーボードが無い」 | External Userspace はキーボードを探さない | `task setup`（リンクを張る） |
+| `qmk compile -kb ttyx` が「キーボードが無い」 | External Userspace はキーボードを探さない | `task setup`（リンクを張る） |
 | `arm-none-eabi-gcc: command not found` | Homebrew の `arm-none-eabi-gcc@8` は keg-only | `task build` を使う（`PATH` を足す） |
 | `pins.h: #error` | ピンが未定 | 基板の生成器の出力で埋める。 それまでは `task build:dummy` |
 | `QK_BOOT` で右（左）が RPI-RP2 にならない | `QK_BOOT` はマスターだけを再起動する | 書きたい側に USB を挿し替えてから押す |
@@ -84,7 +84,7 @@ ln -s "$PWD/keyboards/komainu" "$(qmk env QMK_FIRMWARE)/keyboards/komainu"
 
 推測で埋めない。 基板が決まってから、設計リポジトリの値を写す。
 
-- `keyboards/komainu/pins.h` の全部（マトリクス・ダイオードの向き・左右をつなぐ TX / RX・左右の判別・センサーの 3 本）
+- `keyboards/ttyx/pins.h` の全部（マトリクス・ダイオードの向き・左右をつなぐ TX / RX・左右の判別・センサーの 3 本）
 - 左右の判別を `SPLIT_HAND_PIN` にするか `EE_HANDS` にするか
 - センサーの MOTION のピンを基板に引くか（`PAW3222_3WIRE_MOTION_PIN`）
 - 外付けフラッシュの型（W25Q080 互換でなければ `RP2040_FLASH_*`）

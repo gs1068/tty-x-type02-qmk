@@ -18,10 +18,10 @@ task build:dummy  # 仮のピンで qmk lint と qmk compile を通す
 |---|---|---|
 | 組むファームの組み合わせ | `qmk.json` の `build_targets`（`qmk userspace-add` で足す） | `tools/build.py`・`qmk userspace-compile` |
 | qmk_firmware の版 | `.github/workflows/build.yml` の `QMK_REF`（**コミットで固定**） | CI・`task setup` |
-| ピン（基板の配線で決まる値） | `keyboards/komainu/pins.h` | `config.h` |
+| ピン（基板の配線で決まる値） | `keyboards/ttyx/pins.h` | `config.h` |
 | 仮のピン | `tools/dummy_pins.h`（名前は `pins.h` と同じにする・検査） | `task build:dummy` |
-| 機能・USB・左右の分け方・キーの並び | `keyboards/komainu/keyboard.json` | QMK |
-| `keyboard.json` に書けない設定 | `keyboards/komainu/config.h`・`rules.mk` | QMK |
+| 機能・USB・左右の分け方・キーの並び | `keyboards/ttyx/keyboard.json` | QMK |
+| `keyboard.json` に書けない設定 | `keyboards/ttyx/config.h`・`rules.mk` | QMK |
 | レイヤー | キーマップの `enum layers` | キーマップ |
 
 ## 2. 直書きしない
@@ -45,12 +45,12 @@ task build:dummy  # 仮のピンで qmk lint と qmk compile を通す
 
 | 外れたもの | 理由 | いつ外せるか |
 |---|---|---|
-| `keyboards/komainu/paw3222_3wire/`（`POINTING_DEVICE_DRIVER = custom`） | QMK の `paw3222` はハードウェア SPI で MOSI と MISO を両方 SDIO につなぐ。 komainu の基板は SDIO 1 本 | QMK の PAW3222 が 3 線に対応したら |
+| `keyboards/ttyx/paw3222_3wire/`（`POINTING_DEVICE_DRIVER = custom`） | QMK の `paw3222` はハードウェア SPI で MOSI と MISO を両方 SDIO につなぐ。 TTY-X の基板は SDIO 1 本 | QMK の PAW3222 が 3 線に対応したら |
 
 ## 4. C（`keyboards/`・`tests/paw3222/fake/`）
 
 - **整形は clang-format**（QMK と同じ `.clang-format`。 版は `pyproject.toml` で固定）。 手で揃えない（検査）。 表やキーマップの並びは `// clang-format off` で囲む
-- 1 つの部品に 1 つのディレクトリ。 ドライバは `keyboards/komainu/<名前>/` に置き、`rules.mk` の `SRC` で足す
+- 1 つの部品に 1 つのディレクトリ。 ドライバは `keyboards/ttyx/<名前>/` に置き、`rules.mk` の `SRC` で足す
 - **ハードウェアに頼らない部分は `tests/` で PC の上で確かめる。** ドライバは偽の `gpio.h`・`wait.h` とピンの模型（`tests/paw3222/fake/`）につないで、時間の決まりまで見る
 - 関数は短く、名前で役目が分かるようにする。 分岐の数（循環的複雑度）10 まで・50 行まで・引数 6 つまで（検査・lizard）。 ファイルは 500 行まで（検査）。 コメントは §8
 - ヘッダは `#pragma once`（検査）
@@ -110,7 +110,7 @@ PR（タイトルの型でラベルが付く）→ main にスカッシュ → R
 | タイトル | ラベル | 版 | ノート |
 |---|---|---|---|
 | 型の後ろに `!` | `breaking` | major | 先頭に出す（焼き直したあとに作業が要る） |
-| `…(keymap):`（`keyboards/komainu/keymaps/` を触ったら必須） | `keymap` | minor | |
+| `…(keymap):`（`keyboards/ttyx/keymaps/` を触ったら必須） | `keymap` | minor | |
 | `feat` / `perf` | `enhancement` | minor | |
 | `fix` | `bug` | patch | |
 | `docs` | `documentation` | patch | |
