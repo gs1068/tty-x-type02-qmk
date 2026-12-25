@@ -2,7 +2,7 @@
 
 AI のコーディングエージェント（ツールは問わない）と、人の開発者に向けた作業の手引き。
 
-**komainu のファームウェア。** QMK の External Userspace。 有線の分割（左右とも RP2040・全二重シリアル・USB を挿した側がマスター）。 右に PAW3222 のトラックボール。
+**TTY-X のファームウェア。** QMK の External Userspace。 有線の分割（左右とも RP2040・全二重シリアル・USB を挿した側がマスター）。 右に PAW3222 のトラックボール。
 
 基板・ケース・仕様は設計リポジトリ（プライベート）にある。**ここには入れない。**
 
@@ -26,7 +26,7 @@ task pr -- --title '型(scope): 説明' --body-file <本文>   # PR は必ずド
 
 ## 機械では止まらないこと
 
-1. **`keyboards/komainu/pins.h` を推測で埋めない。** 基板の配線で決まる値はこのファイルだけに置き、設計リポジトリの基板の生成器から写す。 埋めるまでビルドは `#error` で止まる。 ドライバやキーマップを確かめたいときは `task build:dummy`
+1. **`keyboards/ttyx/pins.h` を推測で埋めない。** 基板の配線で決まる値はこのファイルだけに置き、設計リポジトリの基板の生成器から写す。 埋めるまでビルドは `#error` で止まる。 ドライバやキーマップを確かめたいときは `task build:dummy`
 2. **qmk_firmware の版を勝手に上げない。** CI は `.github/workflows/build.yml` の `QMK_REF` で組む。 上げるときはそこを変え、手元の qmk_firmware も揃えて `task build:dummy`・`task test` を通す
 3. **「組めた」は「動く」ではない。** 機能を足したら実機で 1 回使って確かめ、確かめる手順を PR の本文に書く
 4. **GitHub Actions はいま止めてある。** 有効にしない。 push の前に手元で `task check`・`task test`・`task build:dummy` を通す

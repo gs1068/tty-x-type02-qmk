@@ -1,17 +1,17 @@
-# komainu-qmk
+# tty-x-qmk
 
-komainu のファームウェア。 [QMK](https://qmk.fm/) の External Userspace。
+TTY-X のファームウェア。 [QMK](https://qmk.fm/) の External Userspace。
 
 有線の分割キーボード。 左右とも RP2040 を基板に直付けし、TRRS の全二重シリアルでつなぐ。 USB を挿した側がマスターになる（左右どちらでも）。
 右に 19 mm のトラックボール（PAW3222）。
 
-**ピンは基板待ち。** `keyboards/komainu/pins.h` を埋めるまで `task build` は組まずに止まる。 それまでは `task build:dummy` で組めるかを見る。
+**ピンは基板待ち。** `keyboards/ttyx/pins.h` を埋めるまで `task build` は組まずに止まる。 それまでは `task build:dummy` で組めるかを見る。
 
 ## 組む
 
 ```sh
 task setup        # 初回だけ。 qmk・ツールチェーンの確認と、qmk_firmware へのリンク
-task build        # build/komainu_default.uf2
+task build        # build/ttyx_default.uf2
 task flash        # RPI-RP2 のドライブに書く
 ```
 

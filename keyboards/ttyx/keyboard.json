@@ -1,6 +1,6 @@
 {
     "manufacturer": "KARAKURI +",
-    "keyboard_name": "komainu",
+    "keyboard_name": "TTY-X",
     "processor": "RP2040",
     "bootloader": "rp2040",
     "board": "GENERIC_RP_RP2040",

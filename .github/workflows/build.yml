@@ -39,7 +39,7 @@ jobs:
       - name: Link
         run: |
           echo "QMK_HOME=$GITHUB_WORKSPACE/qmk_firmware" >> "$GITHUB_ENV"
-          ln -s "$GITHUB_WORKSPACE/keyboards/komainu" qmk_firmware/keyboards/komainu
+          ln -s "$GITHUB_WORKSPACE/keyboards/ttyx" qmk_firmware/keyboards/ttyx
       - name: Dummy pins
         run: python3 tools/build.py --dummy
       - name: Build

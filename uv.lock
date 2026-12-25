@@ -207,7 +207,7 @@ wheels = [
 ]
 
 [[package]]
-name = "komainu-qmk-tools"
+name = "tty-x-qmk-tools"
 version = "0.1.0"
 source = { virtual = "." }
 

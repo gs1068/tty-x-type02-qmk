@@ -4,14 +4,14 @@ The firmware files (`.uf2`) built from this repository contain the software belo
 The full license texts are in [`LICENSES/`](LICENSES/) and [`LICENSE`](LICENSE).
 ChibiOS/RT is GPL-3.0 only, so the firmware as a whole is distributed under GPL-3.0.
 
-komainu のファームウェア（`.uf2`）には、次のソフトウェアが含まれます。 ライセンスの全文は `LICENSES/` と `LICENSE` にあります。
+TTY-X のファームウェア（`.uf2`）には、次のソフトウェアが含まれます。 ライセンスの全文は `LICENSES/` と `LICENSE` にあります。
 ChibiOS/RT が GPL-3.0 のため、ファーム全体は GPL-3.0 で配ります。
 
 ## Firmware
 
 | Component | License | Copyright | Text |
 |---|---|---|---|
-| komainu keyboard, keymap and PAW3222 3-wire driver (`keyboards/komainu/`) | GPL-2.0-or-later | (c) 2026 KARAKURI + | `LICENSE` |
+| TTY-X keyboard, keymap and PAW3222 3-wire driver (`keyboards/ttyx/`) | GPL-2.0-or-later | (c) 2026 KARAKURI + | `LICENSE` |
 | QMK Firmware (qmk/qmk_firmware) | GPL-2.0-or-later | (c) QMK contributors | `LICENSE` |
 | ChibiOS/RT kernel (lib/chibios) | GPL-3.0 | (c) 2006-2026 Giovanni Di Sirio | `LICENSES/GPL-3.0.txt` |
 | ChibiOS/HAL (lib/chibios) | Apache-2.0 | (c) 2006-2026 Giovanni Di Sirio | `LICENSES/Apache-2.0.txt` |

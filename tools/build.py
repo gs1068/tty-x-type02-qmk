@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYBOARD = "komainu"
+KEYBOARD = "ttyx"
 SOURCE = ROOT / "keyboards" / KEYBOARD
 PINS = SOURCE / "pins.h"
 DUMMY_PINS = ROOT / "tools" / "dummy_pins.h"
@@ -74,7 +74,7 @@ def compile_all(home: Path, run_env: dict[str, str]) -> list[Path]:
 
 
 def shadow(home: Path, work: Path) -> Path:
-    """qmk_firmware を指すリンクの束に、仮のピンの komainu を置く。 qmk_firmware は触らない。"""
+    """qmk_firmware を指すリンクの束に、仮のピンの TTY-X を置く。 qmk_firmware は触らない。"""
     tree = work / "qmk_firmware"
     tree.mkdir()
     for entry in home.iterdir():
@@ -89,7 +89,7 @@ def shadow(home: Path, work: Path) -> Path:
 def build() -> None:
     if not pins_ready():
         sys.exit(
-            "keyboards/komainu/pins.h のピンが未定なので組まない（基板待ち）。"
+            "keyboards/ttyx/pins.h のピンが未定なので組まない（基板待ち）。"
             " ドライバとキーマップが通るかだけ見るなら task build:dummy"
         )
     home = qmk_home()
@@ -105,7 +105,7 @@ def build_dummy() -> None:
     home = qmk_home()
     run_env = env()
     run_env.pop("QMK_USERSPACE", None)
-    with tempfile.TemporaryDirectory(prefix="komainu-dummy-") as work:
+    with tempfile.TemporaryDirectory(prefix="ttyx-dummy-") as work:
         tree = shadow(home, Path(work))
         run_env["QMK_HOME"] = str(tree)
         compile_all(tree, run_env)
