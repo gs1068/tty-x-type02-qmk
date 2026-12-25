@@ -6,7 +6,7 @@
 
 #pragma once
 
-#error "TTY-X: ピンが未定。 keyboards/ttyx/pins.h を TTY-X の基板の生成器の出力で埋めてから、この行を消す"
+#error "TTY-X: ピンが未定。 keyboards/ttyx/type02/pins.h を TTY-X の基板の生成器の出力で埋めてから、この行を消す"
 
 // マトリクス（左右で違えば MATRIX_ROW_PINS_RIGHT / MATRIX_COL_PINS_RIGHT も）
 #define MATRIX_ROW_PINS {TTYX_TBD}

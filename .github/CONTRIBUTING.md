@@ -1,10 +1,10 @@
 # 参加のしかた
 
-TTY-X のファームで気づいたことがあれば、Issue や PR で教えていただけると助かります。
+TTY-X TYPE-02 のファームで気づいたことがあれば、Issue や PR で教えていただけると助かります。
 
 ## Issue
 
-- [Issue の作成](https://github.com/gs1068/tty-x-qmk/issues/new/choose) から、種類（ファームの不具合・要望）を選べます
+- [Issue の作成](https://github.com/gs1068/tty-x-type02-qmk/issues/new/choose) から、種類（ファームの不具合・要望）を選べます
 - いただいた Issue にはすべて目を通しますが、お返事できないこともあります
 
 ## 手元で試してから PR を出す
@@ -37,7 +37,7 @@ main にはスカッシュで入り、このタイトルが件名とリリース
 
 ## PR で直せない所
 
-`keyboards/ttyx/pins.h` のピンは、基板の設計データから写したものです。 ここが誤っているときは、PR ではなく Issue でお知らせください。
+`keyboards/ttyx/type02/pins.h` のピンは、基板の設計データから写したものです。 ここが誤っているときは、PR ではなく Issue でお知らせください。
 
 ## AI を使って書く
 

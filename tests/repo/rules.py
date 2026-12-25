@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-KEYBOARD = ROOT / "keyboards" / "ttyx"
+KEYBOARD = ROOT / "keyboards" / "ttyx" / "type02"
 PINS = KEYBOARD / "pins.h"
 KEYMAPS = KEYBOARD / "keymaps"
 

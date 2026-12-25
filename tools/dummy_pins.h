@@ -1,7 +1,7 @@
 // Copyright 2026 KARAKURI +
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// task build:dummy だけが使う仮のピン。 基板とは関係ない。 名前は keyboards/ttyx/pins.h と揃える
+// task build:dummy だけが使う仮のピン。 基板とは関係ない。 名前は keyboards/ttyx/type02/pins.h と揃える
 
 #pragma once
 

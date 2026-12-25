@@ -42,7 +42,7 @@ def check_gcc() -> str:
 
 
 def link(home: Path) -> str:
-    path = home / "keyboards" / build.KEYBOARD
+    path = home / "keyboards" / build.SERIES
     if not path.exists() and not path.is_symlink():
         path.symlink_to(build.SOURCE)
         return f"{path} -> {build.SOURCE}（張った）"
