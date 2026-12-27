@@ -1,7 +1,7 @@
 // Copyright 2026 KARAKURI +
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// task build:dummy だけが使う仮のピン。 基板とは関係ない。 名前は keyboards/ttyx/pins.h と揃える
+// task build:dummy だけが使う仮のピン。 基板とは関係ない。 名前は keyboards/ttyx/type02/pins.h と揃える
 
 #pragma once
 
@@ -17,3 +17,5 @@
 #define PAW3222_3WIRE_CS_PIN GP15
 #define PAW3222_3WIRE_SCLK_PIN GP16
 #define PAW3222_3WIRE_SDIO_PIN GP17
+
+#define WS2812_DI_PIN GP25

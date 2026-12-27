@@ -1,6 +1,6 @@
 {
     "manufacturer": "KARAKURI +",
-    "keyboard_name": "TTY-X",
+    "keyboard_name": "TTY-X TYPE-02",
     "processor": "RP2040",
     "bootloader": "rp2040",
     "board": "GENERIC_RP_RP2040",
@@ -14,7 +14,16 @@
         "extrakey": true,
         "mousekey": true,
         "nkro": true,
-        "pointing_device": true
+        "pointing_device": true,
+        "rgblight": true
+    },
+    "rgblight": {
+        "driver": "ws2812",
+        "led_count": 12,
+        "split_count": [6, 6]
+    },
+    "ws2812": {
+        "driver": "vendor"
     },
     "split": {
         "enabled": true,

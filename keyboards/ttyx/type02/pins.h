@@ -6,7 +6,7 @@
 
 #pragma once
 
-#error "TTY-X: ピンが未定。 keyboards/ttyx/pins.h を TTY-X の基板の生成器の出力で埋めてから、この行を消す"
+#error "TTY-X: ピンが未定。 keyboards/ttyx/type02/pins.h を TTY-X の基板の生成器の出力で埋めてから、この行を消す"
 
 // マトリクス（左右で違えば MATRIX_ROW_PINS_RIGHT / MATRIX_COL_PINS_RIGHT も）
 #define MATRIX_ROW_PINS {TTYX_TBD}
@@ -26,5 +26,9 @@
 #define PAW3222_3WIRE_SCLK_PIN TTYX_TBD
 #define PAW3222_3WIRE_SDIO_PIN TTYX_TBD
 // #define PAW3222_3WIRE_MOTION_PIN TTYX_TBD
+
+// 色を変えられる LED（SK6805-EC15）の数珠つなぎの入力（左右とも 6 個・keyboard.json の rgblight）。
+// 設計では GPIO25（暫定・RP2040 の 3.3 V を 5 V へ上げるバッファの先）
+#define WS2812_DI_PIN TTYX_TBD
 
 // 外付けフラッシュが W25Q080 互換でなければ RP2040_FLASH_* を選ぶ
