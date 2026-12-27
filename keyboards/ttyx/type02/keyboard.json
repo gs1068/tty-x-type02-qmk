@@ -14,7 +14,16 @@
         "extrakey": true,
         "mousekey": true,
         "nkro": true,
-        "pointing_device": true
+        "pointing_device": true,
+        "rgblight": true
+    },
+    "rgblight": {
+        "driver": "ws2812",
+        "led_count": 12,
+        "split_count": [6, 6]
+    },
+    "ws2812": {
+        "driver": "vendor"
     },
     "split": {
         "enabled": true,

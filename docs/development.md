@@ -14,7 +14,7 @@
 | `keyboards/ttyx/type02/keymaps/default/` | 既定のキーマップ |
 | `qmk.json` | 組む組み合わせ（External Userspace の決まりの形） |
 | `tools/` | 組む・確かめる道具（`task` から呼ぶ） |
-| `tests/repo/` | リポジトリの決まりの検査（`task check`） |
+| `tests/repo/` | リポジトリの決まりの検査（`task check`）。 キーマップ（`test_keymap.py`）・設定（`test_config.py`）・定番から外れた所（`test_upstream.py`）・文書と CI（`test_conventions.py`・`test_github.py`） |
 | `tests/paw3222/` | ドライバのテスト（`task test`） |
 
 ## 手元で組む
@@ -84,7 +84,8 @@ ln -s "$PWD/keyboards/ttyx" "$(qmk env QMK_FIRMWARE)/keyboards/ttyx"
 
 推測で埋めない。 基板が決まってから、設計リポジトリの値を写す。
 
-- `keyboards/ttyx/type02/pins.h` の全部（マトリクス・ダイオードの向き・左右をつなぐ TX / RX・左右の判別・センサーの 3 本）
+- `keyboards/ttyx/type02/pins.h` の全部（マトリクス・ダイオードの向き・左右をつなぐ TX / RX・左右の判別・センサーの 3 本・LED の数珠つなぎの入力）
+- LED の明るさの上限（`rgblight.max_brightness`）。 設計の LED は 1 個 15 mA（5 mA × 3 色）で、6 個の白の全点灯でも片側 90 mA
 - 左右の判別を `SPLIT_HAND_PIN` にするか `EE_HANDS` にするか
 - センサーの MOTION のピンを基板に引くか（`PAW3222_3WIRE_MOTION_PIN`）
 - 外付けフラッシュの型（W25Q080 互換でなければ `RP2040_FLASH_*`）

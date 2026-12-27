@@ -28,6 +28,10 @@ task build:dummy  # 仮のピンで qmk lint と qmk compile を通す
 
 - **レイヤーは名前で指す。** `MO(NUM)`。 番号を書かない（検査）
 - **`keyboard.json` に書ける設定は `keyboard.json` に書く。** `rules.mk` に `*_ENABLE` を書かない（検査・`qmk lint`）
+- **`config.h` は `keyboard.json` に欄が無い設定だけ。** 書いてよい名前は `tests/repo/test_config.py` の一覧（理由つき）。 `pins.h` にはピンだけを置く（検査）
+- **キーマップのレイヤーは `enum layers` と同じ順に、どのレイヤーもキーの数だけ書く。** どこかに `QK_BOOT` を残す（`task flash` の入り口・検査）
+- **LED の数は左右に分けて書く。** `rgblight.led_count` は `split_count` の和（検査）
+- **キーの並び・マトリクス・LED の数は基板と同じ。** 設計リポジトリの検査が、隣にあるこのリポジトリの `keyboard.json` と突き合わせる
 - **C の数は名前を付けた定数にする。** レジスタの番地・時間・大きさは `#define` か `static const`（目で見る）
 - **Python の数も名前を付ける。** ruff の `PLR2004`（マジックナンバー）が落とす。 テストの期待値だけは直に書いてよい
 
@@ -41,7 +45,8 @@ task build:dummy  # 仮のピンで qmk lint と qmk compile を通す
 ### 定番から外れない
 
 **足す前に、QMK に同じ働きが無いかを調べる。** あればそれを使う。 自分で書かない（目で見る）。
-外れたものは、理由をここに書く。
+外れたものは、理由をここに書く。 自分で書いたドライバがこの表に無いと落ちる。 QMK の内側のヘッダ・マイコンを直に触るヘッダ・
+キーボードの側の `*_user`・使わなくなった名前は `tests/repo/test_upstream.py` の一覧にあるものだけ（検査）。
 
 | 外れたもの | 理由 | いつ外せるか |
 |---|---|---|
