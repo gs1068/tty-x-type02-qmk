@@ -1,0 +1,25 @@
+# ビルドガイド v1（基板に「ttyx_type02 rev1」と刷ってある基板のためのガイド）。
+# task guide で手元に表示し、task guide:build で全部の版を site/ に書き出す（壊れたリンクで落ちる）。
+INHERIT: ../mkdocs.base.yml
+site_name: TTY-X TYPE-02 ビルドガイド v1
+site_url: https://gs1068.github.io/tty-x-type02-qmk/v1/
+edit_uri: edit/main/guide/v1/docs/
+nav:
+  - はじめに: index.md
+  - 色と刻印を選ぶ（シミュレーター）: simulator.md
+  - 安全のために: safety.md
+  - ご購入前に（保証と責任の範囲）: terms.md
+  - はんだ付けの基本: soldering.md
+  - 組み立て:
+      - 0. 用意するもの: parts.md
+      - 1. ケースを発注する: case-order.md
+      - 2. ダイオードとソケットを付ける: diodes.md
+      - 3. トラックボールケースとセンサー基板（右）: trackball.md
+      - 4. ケースに入れる前の確認: precheck.md
+      - 5. ケースに組む: case.md
+  - 使う:
+      - パソコンとつなぐ: connect.md
+  - 付録:
+      - ファームを書き直す: firmware.md
+  - 困ったとき: trouble.md
+  - 用語: glossary.md

@@ -29,7 +29,7 @@ task pr -- --title '型(scope): 説明' --body-file <本文>   # PR は必ずド
 1. **`keyboards/ttyx/type02/pins.h` を推測で書き換えない。** 基板の配線で決まる値はこのファイルだけに置き、設計リポジトリの基板の生成器（`task pcb:qmk`）から写す
 2. **qmk_firmware の版を勝手に上げない。** CI は `.github/workflows/build.yml` の `QMK_REF` で組む。 上げるときはそこを変え、手元の qmk_firmware も揃えて `task build:dummy`・`task test` を通す
 3. **「組めた」は「動く」ではない。** 機能を足したら実機で 1 回使って確かめ、確かめる手順を PR の本文に書く
-4. **GitHub Actions はいま止めてある。** 有効にしない。 push の前に手元で `task check`・`task test`・`task build:dummy` を通す
+4. **push の前に手元で `task check`・`task test`・`task build:dummy` を通す。** CI（GitHub Actions）も同じものを回し、ビルドガイドは `.github/workflows/pages.yml` が GitHub Pages に出す
 
 ## 詳しい資料
 

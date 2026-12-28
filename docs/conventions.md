@@ -68,6 +68,12 @@ task build:dummy  # 仮のピンで qmk lint と qmk compile を通す
 - 依存は `pyproject.toml` に書く。 `uv run --with` で足さない（検査）
 - `tools/build.py` は CI の素の Python でも動かす。 標準ライブラリだけで書く
 
+## 5.5 ガイドの JS（`guide/v1/docs/simulator/js/`）
+
+- 関数の分岐 10・50 行・引数 6 つまで（検査・lizard）。 ファイルは 500 行まで、コメントは §8 と同じ（検査）
+- 画面に頼らない部分（共有の符号 `codec.js`）は `tests/simulator/` で Node の上で確かめる（検査・`task test:sim`）
+- 数には名前を付ける（目で見る）。 three.js などは CDN の版を `index.html` の importmap で固定する
+
 ## 6. 依存を上げる
 
 - `QMK_REF` は**コミットで固定**する（検査）。 枝の名前で指さない

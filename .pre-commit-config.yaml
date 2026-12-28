@@ -19,6 +19,8 @@ repos:
         args: ["--fix=lf"]
       - id: check-added-large-files
         args: ["--maxkb=512"]
+        # シミュレーターの形（設計のリポジトリの task catalog が書く・見た目だけ）は詰めても 512 KB を超える
+        exclude: ^guide/v[0-9]+/docs/simulator/assets/
       - id: detect-private-key
 
   - repo: https://github.com/rhysd/actionlint
@@ -69,6 +71,19 @@ repos:
         language: system
         files: ^(keyboards|tests)/.*\.c$
         entry: uv run lizard -l c -w -C 10 -L 50 -a 6
+
+      - id: lizard-js
+        name: lizard（ガイドとシミュレーターの道具の JS の関数の複雑さ・長さ・引数の数）
+        language: system
+        files: ^(guide/.*\.js|tools/.*\.mjs|tests/simulator/.*\.mjs)$
+        entry: uv run lizard -l javascript -w -C 10 -L 50 -a 6
+
+      - id: simulator-test
+        name: node（シミュレーターの共有の符号の試験）
+        language: system
+        files: ^(guide/.*\.js|tests/simulator/.*)$
+        pass_filenames: false
+        entry: sh -c 'node --test tests/simulator/*.test.mjs'
 
       - id: vulture
         name: vulture（Python の使っていないコード）
