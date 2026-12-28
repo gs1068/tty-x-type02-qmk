@@ -61,7 +61,7 @@ export const FIXED = {
   recess: physical({color: '#0b0b0c', roughness: 0.6}),
   shell: physical({color: '#d4d4d8', metalness: 1, roughness: 0.22}),
   plastic: physical({color: '#0a0a0a', roughness: 0.35}),
-  mask: physical({color: '#141416', roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3, side: THREE.DoubleSide}),
+  mask: physical({color: '#101012', roughness: 0.6, clearcoat: 0.15, clearcoatRoughness: 0.45, side: THREE.DoubleSide}),
   gold: physical({color: '#c08a26', metalness: 1, roughness: 0.35, side: THREE.DoubleSide}),
   copper: physical({color: '#1c1c1e', metalness: 0.2, roughness: 0.5, side: THREE.DoubleSide}),
   package: physical({color: '#2c2d31', roughness: 0.6, side: THREE.DoubleSide}),
