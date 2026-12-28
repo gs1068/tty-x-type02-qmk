@@ -1,0 +1,70 @@
+{
+  "note": "ビルドガイドの絵と共有のカード。 tools/guide_shots.mjs がシミュレーターで撮る（素材は設計のリポジトリの task catalog）",
+  "shots": [
+    {
+      "out": "docs/img/hero.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "query": "shot=1&pt=0&fit=1"
+    },
+    {
+      "out": "docs/simulator/og.png",
+      "size": [
+        1200,
+        630
+      ],
+      "query": "shot=1&pt=0&fit=1",
+      "hash": "1B.x3.e2"
+    },
+    {
+      "out": "docs/img/kit.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "query": "shot=1&pt=0&explode=1&keep=board,holder,acryl&fit=1"
+    },
+    {
+      "out": "docs/img/case-parts.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "query": "shot=1&pt=0&explode=1&keep=tray,grid,bezel,plate,cover&fit=1"
+    },
+    {
+      "out": "docs/img/board-back.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "query": "shot=1&pt=0&view=below&only=L&keep=board&fit=1"
+    },
+    {
+      "out": "docs/img/trackball.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "query": "shot=1&pt=0&only=R&explode=1&keep=tray,holder,ball,board&fit=1"
+    },
+    {
+      "out": "docs/img/case-exploded.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "query": "shot=1&pt=0&only=R&explode=1&fit=1"
+    },
+    {
+      "out": "docs/img/x-cover.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "query": "shot=1&pt=0&part=cover_x&side=L"
+    }
+  ]
+}
