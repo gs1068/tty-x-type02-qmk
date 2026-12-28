@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-DRIVER = ROOT / "keyboards" / "komainu" / "paw3222_3wire"
+DRIVER = ROOT / "keyboards" / "ttyx" / "type02" / "paw3222_3wire"
 FAKE = Path(__file__).resolve().parent / "fake"
 
 VARIANTS = {"SDIO だけ": [], "MOTION あり": ["-DFAKE_WITH_MOTION"]}

@@ -8,6 +8,7 @@
 *.bin
 *.uf2
 build/
+site/
 
 compile_commands.json
 .clangd/

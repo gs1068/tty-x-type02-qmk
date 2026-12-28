@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TTY-X TYPE-02 — ビルドガイドの図</title>
+<!-- ビルドガイドの図を撮るページ（tools/guide_shots.mjs）。 図の中身は figures.json、?fig=<名前> で選ぶ -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="figure.css">
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js",
+  "three-gpu-pathtracer": "https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"
+}}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<svg id="lines"></svg>
+<div id="notes"></div>
+<div id="loading"><i></i></div>
+<script type="module" src="js/figure.js"></script>
+</body>
+</html>

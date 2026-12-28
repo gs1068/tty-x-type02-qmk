@@ -5,7 +5,7 @@ vars:
     sh: git ls-files --cached --others --exclude-standard '*.c' '*.h' | tr '\n' ' '
   CHANGED:
     sh: "{ git diff --name-only --diff-filter=d \"$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)\"; git ls-files --others --exclude-standard; } | sort -u | tr '\\n' ' '"
-  UF2: "{{.ROOT_DIR}}/build/komainu_default.uf2"
+  UF2: "{{.ROOT_DIR}}/build/ttyx_type02_default.uf2"
 
 tasks:
   setup:
@@ -60,6 +60,26 @@ tasks:
     desc: PAW3222 のドライバを PC の上で、ピンの模型につないで確かめる（tests/paw3222）
     cmds:
       - uv run pytest -p no:cacheprovider tests/paw3222 {{.CLI_ARGS}}
+
+  test:sim:
+    desc: シミュレーターの JS のうち、画面に頼らない部分（共有の符号）を Node で確かめる（tests/simulator）
+    cmds:
+      - node --test tests/simulator/*.test.mjs
+
+  guide:
+    desc: ビルドガイドのいちばん新しい版を手元で表示する（http://127.0.0.1:8000）。 シミュレーターの素材は設計のリポジトリの task catalog
+    cmds:
+      - uv run --group guide python tools/guide_site.py --serve
+
+  guide:shots:
+    desc: ビルドガイドの絵と共有のカードをシミュレーターで撮る（guide/v1/shots.json・素材は設計のリポジトリの task catalog）
+    cmds:
+      - node tools/guide_shots.mjs
+
+  guide:build:
+    desc: ビルドガイドの全部の版を site/<版>/ に書き出す。壊れたリンクがあれば落ちる
+    cmds:
+      - uv run --group guide python tools/guide_site.py
 
   pr:
     desc: "PR をドラフトで作る。 task pr -- --title 'feat(keymap): …' --body-file <本文>。 Open にするのは確かめ終えてから"

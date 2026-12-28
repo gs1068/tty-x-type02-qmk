@@ -1,11 +1,11 @@
 ---
 name: flash
-description: komainu の左右の RP2040 にファームを書く。TRIGGER when 「焼いて」「書いて」「左（右）に入れて」と言われたとき、ファームを組み直して実機で確かめるとき。
+description: TTY-X TYPE-02 の左右の RP2040 にファームを書く。TRIGGER when 「焼いて」「書いて」「左（右）に入れて」と言われたとき、ファームを組み直して実機で確かめるとき。
 ---
 
 # ファームを書く
 
-**`task flash`。** `build/komainu_default.uf2` を `qmk flash` に渡す。 `RPI-RP2` のドライブが出るまで待ち、出たドライブ全部に書く。
+**`task flash`。** `build/ttyx_type02_default.uf2` を `qmk flash` に渡す。 `RPI-RP2` のドライブが出るまで待ち、出たドライブ全部に書く。
 左右とも同じファイルでよい（左右は `SPLIT_HAND_PIN` で見分ける）。
 
 ```bash
@@ -16,7 +16,7 @@ task flash    # 待っているあいだに、書きたい側を RPI-RP2 にす�
 | 状態 | `RPI-RP2` の出し方 |
 |---|---|
 | まだ何も書いていない RP2040 | USB で挿すだけ |
-| komainu のファームが入っている | USB を挿して NUM レイヤーの `QK_BOOT` を押す（USB を挿した側だけが入る。 もう片方は挿し替えて同じ） |
+| TTY-X TYPE-02 のファームが入っている | USB を挿して NUM レイヤーの `QK_BOOT` を押す（USB を挿した側だけが入る。 もう片方は挿し替えて同じ） |
 
 ## 守ること
 

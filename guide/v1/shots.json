@@ -1,0 +1,284 @@
+{
+  "note": "ビルドガイドの絵と共有のカード。 tools/guide_shots.mjs がシミュレーターで撮る（素材は設計のリポジトリの task catalog）",
+  "shots": [
+    {
+      "out": "docs/simulator/og.png",
+      "size": [
+        1200,
+        630
+      ],
+      "query": "shot=1&pt=0&fit=1",
+      "hash": "1B.x3.e2"
+    },
+    {
+      "out": "docs/img/hero.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "page": "figure.html",
+      "query": "fig=hero"
+    },
+    {
+      "out": "docs/img/kit.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=kit"
+    },
+    {
+      "out": "docs/img/kit-small.jpg",
+      "size": [
+        1600,
+        420
+      ],
+      "page": "figure.html",
+      "query": "fig=kit-small"
+    },
+    {
+      "out": "docs/img/case-parts.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=case-parts"
+    },
+    {
+      "out": "docs/img/map-L-back.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=map-L-back"
+    },
+    {
+      "out": "docs/img/map-R-back.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=map-R-back"
+    },
+    {
+      "out": "docs/img/diode-place.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=diode-place"
+    },
+    {
+      "out": "docs/img/diode-on.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=diode-on"
+    },
+    {
+      "out": "docs/img/socket-place.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=socket-place"
+    },
+    {
+      "out": "docs/img/socket-on.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=socket-on"
+    },
+    {
+      "out": "docs/img/ffc-place.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=ffc-place"
+    },
+    {
+      "out": "docs/img/ffc-on.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=ffc-on"
+    },
+    {
+      "out": "docs/img/tb-holder.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=tb-holder"
+    },
+    {
+      "out": "docs/img/tb-bearings.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=tb-bearings"
+    },
+    {
+      "out": "docs/img/tb-ffc.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=tb-ffc"
+    },
+    {
+      "out": "docs/img/tb-sensor.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=tb-sensor"
+    },
+    {
+      "out": "docs/img/tb-done.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=tb-done"
+    },
+    {
+      "out": "docs/img/precheck.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=precheck"
+    },
+    {
+      "out": "docs/img/s1-board.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s1-board"
+    },
+    {
+      "out": "docs/img/s2-holder-screws.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s2-holder-screws"
+    },
+    {
+      "out": "docs/img/s3-plate.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s3-plate"
+    },
+    {
+      "out": "docs/img/s4-bezel.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s4-bezel"
+    },
+    {
+      "out": "docs/img/s4-edge-screws.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s4-edge-screws"
+    },
+    {
+      "out": "docs/img/s5-switch.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s5-switch"
+    },
+    {
+      "out": "docs/img/s5-keycap.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s5-keycap"
+    },
+    {
+      "out": "docs/img/s6-ball.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s6-ball"
+    },
+    {
+      "out": "docs/img/s6-ring.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s6-ring"
+    },
+    {
+      "out": "docs/img/s7-cover.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=s7-cover"
+    },
+    {
+      "out": "docs/img/done.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=done"
+    },
+    {
+      "out": "docs/img/x-cover.jpg",
+      "size": [
+        1600,
+        1000
+      ],
+      "page": "figure.html",
+      "query": "fig=x-cover"
+    }
+  ]
+}

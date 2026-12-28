@@ -94,8 +94,8 @@ def test_決まりに合わないタイトルは通さない(title: str) -> None
 def test_キーマップを変えたらscopeはkeymap() -> None:
     t = pr_label.parse("feat: 同時押しで英数を切り替える")
     assert t is not None
-    assert pr_label.keymap_error(t, ["keyboards/komainu/keymaps/default/keymap.c"]) is not None
-    assert pr_label.keymap_error(t, ["keyboards/komainu/paw3222_3wire/paw3222_3wire.c"]) is None
+    assert pr_label.keymap_error(t, ["keyboards/ttyx/type02/keymaps/default/keymap.c"]) is not None
+    assert pr_label.keymap_error(t, ["keyboards/ttyx/type02/paw3222_3wire/paw3222_3wire.c"]) is None
 
 
 HEADING = re.compile(r'"(## [^"]+)"')

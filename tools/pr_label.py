@@ -1,7 +1,7 @@
 """PR のタイトルを確かめ、型から区分のラベルをちょうど 1 つに付け直す（.github/workflows/pr.yml）。
 
     python3 tools/pr_label.py create --title 'feat(keymap): …' --body-file b.md  # task pr
-    GH_TOKEN=… PR=12 TITLE='feat(keymap): …' GITHUB_REPOSITORY=gs1068/komainu-qmk \
+    GH_TOKEN=… PR=12 TITLE='feat(keymap): …' GITHUB_REPOSITORY=gs1068/tty-x-type02-qmk \
         python3 tools/pr_label.py label                                          # CI
 """
 
@@ -32,7 +32,7 @@ CATEGORIES = (BREAKING, KEYMAP, *dict.fromkeys(TYPE_LABEL.values()))
 
 SUBJECT = r"^(?!.*[。.]$).+$"
 
-KEYMAP_FILES = re.compile(r"^keyboards/komainu/keymaps/")
+KEYMAP_FILES = re.compile(r"^keyboards/ttyx/type02/keymaps/")
 TITLE = re.compile(r"^(?P<type>[a-z]+)(\((?P<scope>[^)]+)\))?(?P<bang>!)?: (?P<subject>.+)$")
 
 

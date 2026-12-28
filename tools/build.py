@@ -17,9 +17,10 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KEYBOARD = "komainu"
-SOURCE = ROOT / "keyboards" / KEYBOARD
-PINS = SOURCE / "pins.h"
+SERIES = "ttyx"
+"""qmk_firmware の keyboards/ にリンクするシリーズのディレクトリ。 型はこの下に並ぶ。"""
+SOURCE = ROOT / "keyboards" / SERIES
+PINS = SOURCE / "type02" / "pins.h"
 DUMMY_PINS = ROOT / "tools" / "dummy_pins.h"
 OUT = ROOT / "build"
 TOOLCHAIN = (
@@ -54,7 +55,7 @@ def qmk_home() -> Path:
 
 
 def check_link(home: Path) -> None:
-    link = home / "keyboards" / KEYBOARD
+    link = home / "keyboards" / SERIES
     if not link.is_symlink() or link.resolve() != SOURCE.resolve():
         sys.exit(f"{link} がこのリポジトリを指していない（task setup）")
 
@@ -69,27 +70,27 @@ def compile_all(home: Path, run_env: dict[str, str]) -> list[Path]:
         ):
             if subprocess.run(cmd, cwd=home, env=run_env, check=False).returncode != 0:
                 sys.exit(f"{kb}:{km} {failure}")
-        built.append(home / ".build" / f"{kb}_{km}.uf2")
+        built.append(home / ".build" / f"{kb.replace('/', '_')}_{km}.uf2")
     return built
 
 
 def shadow(home: Path, work: Path) -> Path:
-    """qmk_firmware を指すリンクの束に、仮のピンの komainu を置く。 qmk_firmware は触らない。"""
+    """qmk_firmware を指すリンクの束に、仮のピンの写しを置く。 qmk_firmware は触らない。"""
     tree = work / "qmk_firmware"
     tree.mkdir()
     for entry in home.iterdir():
         if entry.name not in ("keyboards", ".build"):
             (tree / entry.name).symlink_to(entry)
-    kb = tree / "keyboards" / KEYBOARD
+    kb = tree / "keyboards" / SERIES
     shutil.copytree(SOURCE, kb, symlinks=True)
-    shutil.copyfile(DUMMY_PINS, kb / "pins.h")
+    shutil.copyfile(DUMMY_PINS, kb / PINS.relative_to(SOURCE))
     return tree
 
 
 def build() -> None:
     if not pins_ready():
         sys.exit(
-            "keyboards/komainu/pins.h のピンが未定なので組まない（基板待ち）。"
+            "keyboards/ttyx/type02/pins.h のピンが未定なので組まない（基板待ち）。"
             " ドライバとキーマップが通るかだけ見るなら task build:dummy"
         )
     home = qmk_home()
@@ -105,7 +106,7 @@ def build_dummy() -> None:
     home = qmk_home()
     run_env = env()
     run_env.pop("QMK_USERSPACE", None)
-    with tempfile.TemporaryDirectory(prefix="komainu-dummy-") as work:
+    with tempfile.TemporaryDirectory(prefix="ttyx-type02-dummy-") as work:
         tree = shadow(home, Path(work))
         run_env["QMK_HOME"] = str(tree)
         compile_all(tree, run_env)

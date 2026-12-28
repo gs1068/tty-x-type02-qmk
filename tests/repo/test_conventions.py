@@ -50,7 +50,7 @@ def test_依存をuv_runのwithで足さない() -> None:
 
 COMMENT_RUN_MAX = 2
 DOCSTRING_MAX = 6
-C_LIKE = (".c", ".h")
+C_LIKE = (".c", ".h", ".js", ".mjs")
 HASH_LIKE = (".py", ".mk", ".yml", ".yaml", ".toml")
 LONG_ALLOWED = ("Copyright", "SPDX")
 """著作権とライセンスの表示は続けてよい。"""
@@ -111,6 +111,25 @@ def test_Cのファイルは長くしない() -> None:
         if (n := len(read(p).splitlines())) > C_FILE_MAX
     }
     assert not long, long
+
+
+def test_ガイドのJSのファイルは長くしない() -> None:
+    long = {
+        str(p.relative_to(ROOT)): n
+        for p in tracked()
+        if p.suffix in (".js", ".mjs") and (n := len(read(p).splitlines())) > C_FILE_MAX
+    }
+    assert not long, long
+
+
+def test_ガイドのページは静的なページを上書きしない() -> None:
+    """`<名前>.md` は `<名前>/index.html` に書き出され、同じ名前のフォルダの index.html を消す。"""
+    clash = [
+        str(md.relative_to(ROOT))
+        for md in (ROOT / "guide").glob("v*/docs/*.md")
+        if (md.parent / md.stem / "index.html").exists()
+    ]
+    assert not clash, clash
 
 
 def test_ヘッダは2度読まれても壊れない() -> None:
