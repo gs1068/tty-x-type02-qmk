@@ -21,9 +21,9 @@
 ケースはアルミの削り出しです。キットにはケースが入らず、付いてくるデータでお好きな業者に発注していただきます。
 色は部品ごとに、左右別々に選べます。
 
-## 色と刻印を試す
+## シミュレーター
 
-[![色と刻印のシミュレーター](guide/v1/docs/simulator/og.png)](https://gs1068.github.io/tty-x-type02-qmk/v1/simulator/)
+[![シミュレーター](guide/v1/docs/simulator/og.png)](https://gs1068.github.io/tty-x-type02-qmk/v1/simulator/)
 
 **[シミュレーター](https://gs1068.github.io/tty-x-type02-qmk/v1/simulator/)** で、ケースの部品ごとの色・X カバーの刻印・キーキャップとボールの色・窓の LED を試せます。
 選んだ内容は URL に入るので、そのまま共有できます。
@@ -33,7 +33,7 @@
 | | |
 |---|---|
 | 📖 組み立てる | **[ビルドガイド v1](https://gs1068.github.io/tty-x-type02-qmk/v1/)** |
-| 🎨 色と刻印を決める | **[シミュレーター](https://gs1068.github.io/tty-x-type02-qmk/v1/simulator/)** |
+| 🎨 シミュレーター | **[シミュレーターを開く](https://gs1068.github.io/tty-x-type02-qmk/v1/simulator/)** |
 | 🔩 ケースを発注する | **[ケースを発注する](https://gs1068.github.io/tty-x-type02-qmk/v1/case-order/)** |
 | 💾 ファームを入れる | **[ファームを書き直す](https://gs1068.github.io/tty-x-type02-qmk/v1/firmware/)** |
 | 🐛 不具合を知らせる | **[Issue](https://github.com/gs1068/tty-x-type02-qmk/issues/new/choose)**（[参加のしかた](.github/CONTRIBUTING.md)） |
