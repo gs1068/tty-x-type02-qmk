@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- TTY-X の X カバー（中央に窓のある X）。 ガイドとシミュレーターのタブのアイコン -->
+  <rect width="64" height="64" rx="14" fill="#1d1d1f"/>
+  <g stroke="#f2f1ec" stroke-width="8" stroke-linecap="round">
+    <line x1="15" y1="15" x2="26" y2="26"/>
+    <line x1="49" y1="15" x2="38" y2="26"/>
+    <line x1="15" y1="49" x2="26" y2="38"/>
+    <line x1="49" y1="49" x2="38" y2="38"/>
+  </g>
+  <rect x="24" y="24" width="16" height="16" rx="2" fill="none" stroke="#f2f1ec" stroke-width="5"/>
+</svg>
