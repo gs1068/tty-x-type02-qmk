@@ -6,7 +6,7 @@ site_url: https://gs1068.github.io/tty-x-type02-qmk/v1/
 edit_uri: edit/main/guide/v1/docs/
 nav:
   - はじめに: index.md
-  - 色と刻印を選ぶ（シミュレーター）: simulator.md
+  - シミュレーター: colors.md
   - 安全のために: safety.md
   - ご購入前に（保証と責任の範囲）: terms.md
   - はんだ付けの基本: soldering.md

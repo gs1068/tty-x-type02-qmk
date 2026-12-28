@@ -61,6 +61,24 @@
       "sub": "右"
      },
      {
+      "half": "R",
+      "layer": "sensor",
+      "label": "センサー基板",
+      "sub": "部品とレンズは実装済み"
+     },
+     {
+      "half": "R",
+      "layer": "ffc",
+      "label": "FFC のケーブル",
+      "sub": "6 極・50 mm"
+     },
+     {
+      "half": "R",
+      "layer": "j2",
+      "label": "FFC のコネクタ",
+      "sub": "メイン基板に付ける"
+     },
+     {
       "bearing": 3,
       "label": "ベアリング",
       "sub": "3 個"
@@ -78,7 +96,8 @@
       "sub": "右"
      }
     ]
-   ]
+   ],
+   "gap": 30
   },
   "kit-small": {
    "kind": "lineup",

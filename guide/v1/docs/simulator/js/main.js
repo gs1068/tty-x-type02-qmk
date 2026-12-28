@@ -1,4 +1,4 @@
-// 色と刻印のシミュレーター。 単位 mm、z が上。 ?part=mark&side=L&view=below&explode=1 で始めの選択、
+// シミュレーター。 単位 mm、z が上。 ?part=mark&side=L&view=below&explode=1 で始めの選択、
 // ?pt=0・?spp=N は確かめるとき用、?shot=1&only=R&keep=… は撮影用（`shot.js`）。
 import * as THREE from 'three';
 import {loadAssets} from './assets.js';
@@ -40,7 +40,7 @@ const stacked = innerWidth < innerHeight;
 const halves = build(assets, stage.scene, {stacked});
 stage.finish(floorMaterial());
 const choice = new Choice(catalog.halves, catalog.palette);
-choice.load(location.hash);
+await choice.load(location.hash);
 if (choice.partInfo(query.get('part'))) choice.part = query.get('part');
 if (['both', ...catalog.halves].includes(query.get('side'))) choice.side = query.get('side');
 if (catalog.halves.includes(query.get('only'))) choice.side = query.get('only');

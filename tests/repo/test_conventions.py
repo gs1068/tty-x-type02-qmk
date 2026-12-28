@@ -122,6 +122,16 @@ def test_ガイドのJSのファイルは長くしない() -> None:
     assert not long, long
 
 
+def test_ガイドのページは静的なページを上書きしない() -> None:
+    """`<名前>.md` は `<名前>/index.html` に書き出され、同じ名前のフォルダの index.html を消す。"""
+    clash = [
+        str(md.relative_to(ROOT))
+        for md in (ROOT / "guide").glob("v*/docs/*.md")
+        if (md.parent / md.stem / "index.html").exists()
+    ]
+    assert not clash, clash
+
+
 def test_ヘッダは2度読まれても壊れない() -> None:
     bare = [
         str(p.relative_to(ROOT))

@@ -1,7 +1,7 @@
 // シミュレーターの共有の符号（guide/v1/docs/simulator/js/codec.js）が、選んだ内容を短く書いて元に戻せるか。
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {decode, encode} from '../../guide/v1/docs/simulator/js/codec.js';
+import {decode, encode, pack, unpack} from '../../guide/v1/docs/simulator/js/codec.js';
 import {freshHalf} from '../../guide/v1/docs/simulator/js/state.js';
 
 const PALETTE = {
@@ -53,4 +53,30 @@ test('壊れた欄は飛ばして初期値のまま', () => {
 test('版の違う URL は読まずに初期値のまま', () => {
   assert.deepEqual(decode('0B.b8', PALETTE), {L: {}, R: {}});
   assert.deepEqual(decode('B.b8', PALETTE), {L: {}, R: {}});
+});
+
+const fullMark = () => {
+  const s = fresh(), text = '入力出力表示待機制御装置端末通信回線接続確認試験運転開始終了'.slice(0, 20);
+  for (const h of ['L', 'R']) s[h].mark = {...s[h].mark, mode: 'text', legs: {ot: text, it: 'TTY.X_02~', ob: text, ib: '端末'}};
+  return s;
+};
+
+test('刻印を入れた長い符号は縮めた形（z）で書き、元に戻せる', async () => {
+  const s = fullMark(), code = await pack(s, base, PALETTE);
+  assert.ok(code.startsWith('z'), code);
+  assert.ok(code.length < encode(s, base, PALETTE).length / 2, `${code.length}`);
+  const back = fresh(), v = await unpack(code, PALETTE);
+  for (const h of ['L', 'R']) Object.assign(back[h], v[h]);
+  assert.deepEqual(back, s);
+});
+
+test('短い符号はそのままの形で書き、どちらの形も読める', async () => {
+  const s = fresh();
+  s.R.cover_x = 'Red';
+  assert.equal(await pack(s, base, PALETTE), '1R.x3');
+  assert.deepEqual(await unpack('1R.x3', PALETTE), decode('1R.x3', PALETTE));
+});
+
+test('壊れた縮めた符号は初期値で開く', async () => {
+  assert.deepEqual(await unpack('z!!!', PALETTE), {L: {}, R: {}});
 });
