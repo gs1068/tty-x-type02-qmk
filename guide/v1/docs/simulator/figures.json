@@ -600,106 +600,18 @@
     }
    ]
   },
-  "s1-holder": {
+  "s1-board": {
    "kind": "step",
    "half": "R",
    "show": [
     "tray"
    ],
    "lift": {
-    "holder": 30,
-    "bearing": 30,
-    "bearingScrew": 30,
-    "sensor": 30,
-    "ffc": 30
-   },
-   "view": [
-    -0.25,
-    -0.75,
-    1
-   ],
-   "notes": [
-    {
-     "at": "layer:holder",
-     "text": "トラックボールケース",
-     "sub": "床の穴に合わせて置く",
-     "dx": 250,
-     "dy": -120
-    }
-   ]
-  },
-  "s1-holder-screws": {
-   "kind": "step",
-   "half": "R",
-   "show": [
-    "tray",
-    "holder",
-    "bearing",
-    "bearingScrew",
-    "sensor",
-    "ffc"
-   ],
-   "lift": {
-    "holderScrew": -28
-   },
-   "view": [
-    -0.3,
-    -1,
-    -0.75
-   ],
-   "notes": [
-    {
-     "at": "screw:holderScrew.0",
-     "text": "M2 × 4（2 本）",
-     "sub": "底から締める",
-     "dx": 260,
-     "dy": 110
-    }
-   ]
-  },
-  "s2-ffc": {
-   "kind": "step",
-   "half": "R",
-   "show": [
-    "holder",
-    "bearing",
-    "bearingScrew",
-    "sensor",
-    "ffc",
-    "board",
-    "diode",
-    "socket",
-    "j2"
-   ],
-   "view": [
-    0.3,
-    -0.5,
-    -1
-   ],
-   "target": "ffc",
-   "distance": 120,
-   "notes": [
-    {
-     "at": "ffc",
-     "text": "FFC を基板の裏のコネクタに差す",
-     "sub": "端子の面を基板の側へ",
-     "dx": 280,
-     "dy": -130
-    }
-   ]
-  },
-  "s2-board": {
-   "kind": "step",
-   "half": "R",
-   "show": [
-    "tray",
-    "holder",
-    "bearing",
-    "bearingScrew",
-    "sensor",
-    "ffc"
-   ],
-   "lift": {
+    "holder": 34,
+    "bearing": 34,
+    "bearingScrew": 34,
+    "sensor": 34,
+    "ffc": 34,
     "board": 34,
     "diode": 34,
     "socket": 34,
@@ -717,6 +629,46 @@
      "sub": "奥の壁の穴へ合わせる",
      "dx": -260,
      "dy": -120
+    },
+    {
+     "at": "layer:holder",
+     "text": "トラックボールケース",
+     "sub": "FFC でつないだまま、基板と一緒に下ろす",
+     "dx": 300,
+     "dy": 80
+    }
+   ]
+  },
+  "s2-holder-screws": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "bearing",
+    "bearingScrew",
+    "sensor",
+    "ffc",
+    "board",
+    "diode",
+    "socket",
+    "j2"
+   ],
+   "lift": {
+    "holderScrew": -28
+   },
+   "view": [
+    -0.3,
+    -1,
+    -0.75
+   ],
+   "notes": [
+    {
+     "at": "screw:holderScrew.0",
+     "text": "M2 × 4（2 本）",
+     "sub": "底から締める",
+     "dx": 260,
+     "dy": 110
     }
    ]
   },

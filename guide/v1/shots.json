@@ -173,40 +173,22 @@
       "query": "fig=precheck"
     },
     {
-      "out": "docs/img/s1-holder.jpg",
+      "out": "docs/img/s1-board.jpg",
       "size": [
         1600,
         1000
       ],
       "page": "figure.html",
-      "query": "fig=s1-holder"
+      "query": "fig=s1-board"
     },
     {
-      "out": "docs/img/s1-holder-screws.jpg",
+      "out": "docs/img/s2-holder-screws.jpg",
       "size": [
         1600,
         1000
       ],
       "page": "figure.html",
-      "query": "fig=s1-holder-screws"
-    },
-    {
-      "out": "docs/img/s2-ffc.jpg",
-      "size": [
-        1600,
-        1000
-      ],
-      "page": "figure.html",
-      "query": "fig=s2-ffc"
-    },
-    {
-      "out": "docs/img/s2-board.jpg",
-      "size": [
-        1600,
-        1000
-      ],
-      "page": "figure.html",
-      "query": "fig=s2-board"
+      "query": "fig=s2-holder-screws"
     },
     {
       "out": "docs/img/s3-plate.jpg",
