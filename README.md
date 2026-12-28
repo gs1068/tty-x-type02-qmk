@@ -5,7 +5,7 @@ TTY-X TYPE-02 のファームウェア。 [QMK](https://qmk.fm/) の External Us
 有線の分割キーボード。 左右とも RP2040 を基板に直付けし、TRRS の全二重シリアルでつなぐ。 USB を挿した側がマスターになる（左右どちらでも）。
 右に 19 mm のトラックボール（PAW3222）。
 
-**ピンは基板待ち。** `keyboards/ttyx/type02/pins.h` を埋めるまで `task build` は組まずに止まる。 それまでは `task build:dummy` で組めるかを見る。
+**ピンは基板から写した。** `keyboards/ttyx/type02/pins.h` は設計リポジトリの `task pcb:qmk` の出力。 実機ではまだ確かめていない。
 
 ## 組む
 

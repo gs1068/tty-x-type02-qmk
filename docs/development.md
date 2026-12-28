@@ -8,7 +8,7 @@
 |---|---|
 | `keyboards/ttyx/type02/keyboard.json` | 機能・USB・左右の分け方（全二重シリアル・USB を挿した側がマスター）・キーの並び |
 | `keyboards/ttyx/type02/config.h` | `keyboard.json` に書けない設定。 ボールは右（`POINTING_DEVICE_RIGHT`） |
-| `keyboards/ttyx/type02/pins.h` | 基板の配線で決まる値だけ。 埋めるまで `#error` で止まる |
+| `keyboards/ttyx/type02/pins.h` | 基板の配線で決まる値だけ（設計リポジトリの `task pcb:qmk` から写す） |
 | `keyboards/ttyx/type02/type02.c` | QMK のポインティングデバイスと `paw3222_3wire` をつなぐ |
 | `keyboards/ttyx/type02/paw3222_3wire/` | PAW3222 を NCS・SCLK・SDIO 1 本で、GPIO から読み書きするドライバ |
 | `keyboards/ttyx/type02/keymaps/default/` | 既定のキーマップ |
@@ -34,7 +34,7 @@ ln -s "$PWD/keyboards/ttyx" "$(qmk env QMK_FIRMWARE)/keyboards/ttyx"
 | `QMK_USERSPACE` | このリポジトリ |
 | 組む組み合わせ | `qmk.json` の `build_targets` |
 
-**ピンが決まるまで `task build` は組まずに止まる。** `pins.h` の `#error` を見て、理由を出して終わる。
+`task build` は `pins.h` に `#error` が残っていれば組まずに止まる（ピンを未定に戻したとき）。
 ドライバとキーマップが組めるかだけ見るときは `task build:dummy`。 qmk_firmware を指すリンクの束を一時ディレクトリに作り、
 `pins.h` を `tools/dummy_pins.h` に差し替えた TTY-X TYPE-02 の写しで組む。 qmk_firmware には何も書かない。 UF2 は捨てる。
 
@@ -84,10 +84,5 @@ ln -s "$PWD/keyboards/ttyx" "$(qmk env QMK_FIRMWARE)/keyboards/ttyx"
 
 推測で埋めない。 基板が決まってから、設計リポジトリの値を写す。
 
-- `keyboards/ttyx/type02/pins.h` の全部（マトリクス・ダイオードの向き・左右をつなぐ TX / RX・左右の判別・センサーの 3 本・LED の数珠つなぎの入力）
 - LED の明るさの上限（`rgblight.max_brightness`）。 設計の LED は 1 個 15 mA（5 mA × 3 色）で、6 個の白の全点灯でも片側 90 mA
-- 左右の判別を `SPLIT_HAND_PIN` にするか `EE_HANDS` にするか
-- センサーの MOTION のピンを基板に引くか（`PAW3222_3WIRE_MOTION_PIN`）
-- 外付けフラッシュの型（W25Q080 互換でなければ `RP2040_FLASH_*`）
 - USB の VID / PID（`keyboard.json` はいま仮の `0xFEED` / `0x0000`）
-- 基板に BOOTSEL のボタンを置くか

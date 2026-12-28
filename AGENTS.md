@@ -14,7 +14,7 @@ task check           # 機械で見る決まりを全部（.pre-commit-config.ya
 task check:changed   # 変えたファイルだけ。 作業を終える前に回す
 task fmt             # 整形
 task test            # PAW3222 のドライバを PC の上で、ピンの模型につないで確かめる
-task build           # qmk.json の組み合わせを組む。 pins.h が未定のあいだは止まる
+task build           # qmk.json の組み合わせを組む
 task build:dummy     # 仮のピンで組めるかだけ見る
 task flash           # RPI-RP2 に書く
 task pr -- --title '型(scope): 説明' --body-file <本文>   # PR は必ずドラフト
@@ -26,7 +26,7 @@ task pr -- --title '型(scope): 説明' --body-file <本文>   # PR は必ずド
 
 ## 機械では止まらないこと
 
-1. **`keyboards/ttyx/type02/pins.h` を推測で埋めない。** 基板の配線で決まる値はこのファイルだけに置き、設計リポジトリの基板の生成器から写す。 埋めるまでビルドは `#error` で止まる。 ドライバやキーマップを確かめたいときは `task build:dummy`
+1. **`keyboards/ttyx/type02/pins.h` を推測で書き換えない。** 基板の配線で決まる値はこのファイルだけに置き、設計リポジトリの基板の生成器（`task pcb:qmk`）から写す
 2. **qmk_firmware の版を勝手に上げない。** CI は `.github/workflows/build.yml` の `QMK_REF` で組む。 上げるときはそこを変え、手元の qmk_firmware も揃えて `task build:dummy`・`task test` を通す
 3. **「組めた」は「動く」ではない。** 機能を足したら実機で 1 回使って確かめ、確かめる手順を PR の本文に書く
 4. **GitHub Actions はいま止めてある。** 有効にしない。 push の前に手元で `task check`・`task test`・`task build:dummy` を通す
