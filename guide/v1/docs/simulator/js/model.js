@@ -15,7 +15,7 @@ const BALL_LOOK = {plain: {metalness: 0, roughness: 0.06, clearcoat: 1}, metal: 
 const COLORED = ['tray', 'bezel', 'grid', 'cover_x', 'ball_plate'];
 // 分解図で層を持ち上げる高さ（mm）。 X カバーとそのネジをいちばん上に、底のネジだけ下へ出す
 const LIFT = {
-  bottomScrew: -26, tray: 0, holder: 22, ball: 40, board: 56, grid: 82, gridScrew: 98, bezel: 120,
+  bottomScrew: -26, holderScrew: -26, tray: 0, holder: 22, ball: 40, board: 56, grid: 82, gridScrew: 98, bezel: 120,
   plate: 140, plateScrew: 156, acryl: 140, switch: 172, keycap: 200, cover: 232, coverScrew: 256,
 };
 const SCREW_PLATE_ABOVE_PCB = 4;
@@ -32,9 +32,10 @@ function place(group, half, outline, stacked) {
   group.position.y = -mid - sign * ((Math.max(...ys) - Math.min(...ys)) / 2 + GAP / 2);
 }
 
-// ネジの頭がどの層に付くか（下向きは底・X の上面は X カバー・基板より十分上はボールリング・ほかはプレート）
-function screwLayer(s, z) {
-  if (!s.up) return 'bottomScrew';
+// ネジの頭がどの層に付くか（下向きは底の縁かトラックボールケース・X の上面は X カバー・基板より十分上は
+// ボールリング・ほかはプレート）
+export function screwLayer(s, z, holderShaft) {
+  if (!s.up) return s.shaft === holderShaft ? 'holderScrew' : 'bottomScrew';
   if (s.z >= z.x_top - 0.1) return 'coverScrew';
   return s.z >= z.pcb_top + SCREW_PLATE_ABOVE_PCB ? 'plateScrew' : 'gridScrew';
 }
@@ -55,7 +56,7 @@ class Half {
     pcb.add(placeBoard(board[half], d.sheet, cad.z.pcb_top));
     this.ledMaterial = FIXED.led.clone();
     for (const p of catalog.board_parts[half]) boardPart(pcb, parts[p.name], p.kind, d.sheet, cad.z.pcb_top - catalog.pcb_t, p.kind === 'led' ? this.ledMaterial : undefined);
-    for (const s of catalog.screws[half]) screw(this.layer(screwLayer(s, cad.z)), s);
+    for (const s of catalog.screws[half]) screw(this.layer(screwLayer(s, cad.z, catalog.holder_screw)), s);
     this.keys(geo, d.keys);
     if (half === catalog.ball_half && d.ball) this.trackball(geo, d.ball, cad.z.ball_center);
     this.markPlane(catalog.xmark.size, d.strip, cad.z.x_top);

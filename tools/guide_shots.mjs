@@ -76,7 +76,7 @@ async function shoot(base, shot) {
   await tab.send('Network.setCacheDisabled', {cacheDisabled: true});   // 前に読んだ古い素材や JS で撮らない
   await tab.send('Page.bringToFront');
   await tab.send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: false});
-  await tab.send('Page.navigate', {url: `${base}/simulator/index.html?${shot.query}#${shot.hash || ''}`});
+  await tab.send('Page.navigate', {url: `${base}/simulator/${shot.page || 'index.html'}?${shot.query}#${shot.hash || ''}`});
   await waitReady(tab.send);
   const jpeg = shot.out.endsWith('.jpg');
   const png = await tab.send('Page.captureScreenshot', jpeg ? {format: 'jpeg', quality: JPEG_QUALITY} : {format: 'png'});
@@ -90,7 +90,9 @@ const {shots} = JSON.parse(readFileSync(join(GUIDE, 'shots.json'), 'utf8'));
 if (!existsSync(join(DOCS, 'simulator', 'assets', 'catalog.json'))) throw new Error('素材が無い（設計のリポジトリで task catalog）');
 const server = await serve(), chrome = await launch();
 try {
-  for (const s of shots) await shoot(`http://127.0.0.1:${server.address().port}`, s);
+  // ONLY=kit,ffc で、出力の名前にその語を含む絵だけ撮る（図を直しているとき）
+  const only = process.env.ONLY?.split(',');
+  for (const s of shots.filter((x) => !only || only.some((w) => x.out.includes(w)))) await shoot(`http://127.0.0.1:${server.address().port}`, s);
 } finally {
   chrome.kill();
   server.close();

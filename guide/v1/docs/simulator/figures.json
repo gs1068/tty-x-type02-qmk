@@ -1,0 +1,606 @@
+{
+ "note": "ビルドガイドの図（figure.html?fig=<名前>）。 lineup は部品を行ごとに並べる。 step は half の show の層を組んだまま見せ、lift の層をその高さ（mm）だけ浮かせて矢印を付ける。 notes の at は点の名前（js/figure_notes.js）か [x, y, z]、dx・dy は札を点からずらす量（px）",
+ "colors": {
+  "body": "Natural",
+  "cover": "Black"
+ },
+ "figures": {
+  "kit": {
+   "kind": "lineup",
+   "view": [
+    0,
+    -0.55,
+    1
+   ],
+   "rows": [
+    [
+     {
+      "half": "L",
+      "layer": "board",
+      "label": "メイン基板（左）",
+      "sub": "表の部品は実装済み"
+     },
+     {
+      "half": "R",
+      "layer": "board",
+      "label": "メイン基板（右）",
+      "sub": "表の部品は実装済み"
+     }
+    ],
+    [
+     {
+      "half": "R",
+      "layer": "holder",
+      "label": "トラックボールケース",
+      "sub": "右"
+     },
+     {
+      "bearing": 3,
+      "label": "ベアリング",
+      "sub": "3 個"
+     },
+     {
+      "half": "L",
+      "part": "acryl",
+      "label": "アクリルパネル",
+      "sub": "左"
+     },
+     {
+      "half": "R",
+      "part": "acryl",
+      "label": "アクリルパネル",
+      "sub": "右"
+     }
+    ]
+   ]
+  },
+  "kit-small": {
+   "kind": "lineup",
+   "view": [
+    0,
+    -0.35,
+    1
+   ],
+   "rows": [
+    [
+     {
+      "screw": 12,
+      "lying": true,
+      "label": "M2 × 12",
+      "sub": "8 本・X カバー"
+     },
+     {
+      "screw": 10,
+      "lying": true,
+      "label": "M2 × 10",
+      "sub": "4 本・底の縁"
+     },
+     {
+      "screw": 6,
+      "lying": true,
+      "label": "M2 × 6",
+      "sub": "8 本・プレート"
+     },
+     {
+      "screw": 5,
+      "lying": true,
+      "label": "M2 × 5",
+      "sub": "2 本・ボールリング"
+     },
+     {
+      "screw": 4,
+      "lying": true,
+      "label": "M2 × 4",
+      "sub": "2 本・トラックボールケース"
+     },
+     {
+      "bearing": 3,
+      "label": "ベアリング",
+      "sub": "3 個"
+     }
+    ]
+   ],
+   "gap": 20
+  },
+  "case-parts": {
+   "kind": "lineup",
+   "view": [
+    0,
+    -0.5,
+    1
+   ],
+   "rows": [
+    [
+     {
+      "half": "L",
+      "part": "tray",
+      "label": "ボトムケース",
+      "sub": "左"
+     },
+     {
+      "half": "L",
+      "part": "grid",
+      "label": "プレート",
+      "sub": "左"
+     },
+     {
+      "half": "L",
+      "part": "bezel",
+      "label": "トップケース",
+      "sub": "左"
+     },
+     {
+      "half": "L",
+      "layer": "cover",
+      "label": "X カバー",
+      "sub": "左"
+     }
+    ],
+    [
+     {
+      "half": "R",
+      "part": "tray",
+      "label": "ボトムケース",
+      "sub": "右"
+     },
+     {
+      "half": "R",
+      "part": "grid",
+      "label": "プレート",
+      "sub": "右"
+     },
+     {
+      "half": "R",
+      "part": "bezel",
+      "label": "トップケース",
+      "sub": "右"
+     },
+     {
+      "half": "R",
+      "layer": "plate",
+      "label": "ボールリング",
+      "sub": "右だけ"
+     },
+     {
+      "half": "R",
+      "layer": "cover",
+      "label": "X カバー",
+      "sub": "右"
+     }
+    ]
+   ]
+  },
+  "back-overview": {
+   "kind": "step",
+   "half": "L",
+   "show": [
+    "board"
+   ],
+   "view": [
+    0,
+    -0.35,
+    -1
+   ],
+   "notes": [
+    {
+     "at": "diode:8",
+     "text": "ダイオード",
+     "sub": "1 キーに 1 個",
+     "dx": 40,
+     "dy": -170
+    },
+    {
+     "at": "socket:8",
+     "text": "ソケット",
+     "sub": "1 キーに 1 個",
+     "dx": 60,
+     "dy": 170
+    }
+   ]
+  },
+  "back-key": {
+   "kind": "step",
+   "half": "L",
+   "show": [
+    "board"
+   ],
+   "view": [
+    0,
+    -0.25,
+    -1
+   ],
+   "target": "socket:5",
+   "distance": 105,
+   "notes": [
+    {
+     "at": "diode:5",
+     "text": "ダイオード",
+     "sub": "帯を刷った線の側へ",
+     "dx": -260,
+     "dy": -150,
+     "ring": 38
+    },
+    {
+     "at": "socket:5",
+     "text": "ソケット",
+     "sub": "刷った輪郭に合わせる",
+     "dx": 260,
+     "dy": 170,
+     "ring": 80
+    }
+   ]
+  },
+  "ffc": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "board"
+   ],
+   "view": [
+    0.15,
+    -0.3,
+    -1
+   ],
+   "target": "ffc",
+   "distance": 75,
+   "notes": [
+    {
+     "at": "ffc",
+     "text": "FFC のコネクタ",
+     "sub": "ここに付ける・端子は 0.5 mm 間隔",
+     "dx": 260,
+     "dy": -150,
+     "ring": 46
+    }
+   ]
+  },
+  "s1-holder": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray"
+   ],
+   "lift": {
+    "holder": 30
+   },
+   "view": [
+    -0.25,
+    -0.75,
+    1
+   ],
+   "notes": [
+    {
+     "at": "layer:holder",
+     "text": "トラックボールケース",
+     "sub": "ボトムケースの床の穴に合わせて置く",
+     "dx": 230,
+     "dy": -110
+    }
+   ]
+  },
+  "s1-holder-screws": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder"
+   ],
+   "lift": {
+    "holderScrew": -28
+   },
+   "view": [
+    -0.3,
+    -1,
+    -0.75
+   ],
+   "notes": [
+    {
+     "at": "screw:holderScrew.0",
+     "text": "M2 × 4（2 本）",
+     "sub": "底から締める",
+     "dx": 260,
+     "dy": 110
+    }
+   ]
+  },
+  "s2-board": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder"
+   ],
+   "lift": {
+    "board": 34
+   },
+   "view": [
+    -0.25,
+    -0.75,
+    1
+   ],
+   "notes": [
+    {
+     "at": "ffc",
+     "text": "FFC のケーブル",
+     "sub": "先にセンサー基板とつないでおく",
+     "dx": 250,
+     "dy": 90
+    }
+   ]
+  },
+  "s3-plate": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board"
+   ],
+   "lift": {
+    "grid": 26,
+    "gridScrew": 48
+   },
+   "view": [
+    -0.25,
+    -0.75,
+    1
+   ],
+   "notes": [
+    {
+     "at": "screw:gridScrew.0",
+     "text": "M2 × 6（左右 4 本ずつ）",
+     "sub": "プレートと基板を通して底の柱へ",
+     "dx": -300,
+     "dy": -120
+    }
+   ]
+  },
+  "s4-bezel": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "gridScrew"
+   ],
+   "lift": {
+    "bezel": 48
+   },
+   "view": [
+    -0.25,
+    -0.75,
+    1
+   ],
+   "notes": [
+    {
+     "at": "layer:bezel",
+     "text": "トップケース",
+     "sub": "ボトムケースの中へ上から",
+     "dx": 250,
+     "dy": -100
+    }
+   ]
+  },
+  "s4-edge-screws": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "bezel"
+   ],
+   "lift": {
+    "bottomScrew": -28
+   },
+   "view": [
+    -0.3,
+    -1,
+    -0.75
+   ],
+   "notes": [
+    {
+     "at": "screw:bottomScrew.0",
+     "text": "M2 × 10（左右 2 本ずつ）",
+     "sub": "底の外の縁から、トップケースへ",
+     "dx": 260,
+     "dy": 120
+    }
+   ]
+  },
+  "s5-switch": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "bezel"
+   ],
+   "lift": {
+    "switch": 22
+   },
+   "view": [
+    -0.25,
+    -0.75,
+    1
+   ],
+   "notes": [
+    {
+     "at": "layer:switch",
+     "text": "キースイッチ",
+     "sub": "プレートの穴から、裏のソケットへ押し込む",
+     "dx": 280,
+     "dy": -90
+    }
+   ]
+  },
+  "s5-keycap": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "bezel",
+    "switch"
+   ],
+   "lift": {
+    "keycap": 24
+   },
+   "view": [
+    -0.25,
+    -0.75,
+    1
+   ],
+   "notes": [
+    {
+     "at": "layer:keycap",
+     "text": "キーキャップ",
+     "sub": "スイッチの軸に真上から差す",
+     "dx": 280,
+     "dy": -90
+    }
+   ]
+  },
+  "s6-ring": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "bezel",
+    "switch",
+    "keycap"
+   ],
+   "lift": {
+    "plate": 20,
+    "plateScrew": 36
+   },
+   "view": [
+    -0.15,
+    -0.8,
+    1
+   ],
+   "target": "ball",
+   "distance": 270,
+   "notes": [
+    {
+     "at": "screw:plateScrew.0",
+     "text": "ボールリング",
+     "sub": "M2 × 5（2 本）で留める",
+     "dx": 320,
+     "dy": 60
+    }
+   ]
+  },
+  "s6-ball": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "bezel",
+    "switch",
+    "keycap",
+    "plate",
+    "plateScrew"
+   ],
+   "lift": {
+    "ball": 40
+   },
+   "view": [
+    -0.15,
+    -0.8,
+    1
+   ],
+   "target": "ball",
+   "distance": 270,
+   "notes": [
+    {
+     "at": "ball",
+     "text": "ボール",
+     "sub": "最後に上から押し込む",
+     "dx": 300,
+     "dy": -60
+    }
+   ]
+  },
+  "s7-cover": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "bezel",
+    "switch",
+    "keycap",
+    "plate",
+    "plateScrew",
+    "ball"
+   ],
+   "lift": {
+    "acryl": 20,
+    "cover": 40,
+    "coverScrew": 62
+   },
+   "view": [
+    -0.1,
+    -0.85,
+    1
+   ],
+   "notes": [
+    {
+     "at": "layer:acryl",
+     "text": "アクリルパネル",
+     "sub": "天面のくぼみへ",
+     "dx": 300,
+     "dy": 90
+    },
+    {
+     "at": "screw:coverScrew.0",
+     "text": "X カバー",
+     "sub": "M2 × 12（4 本）で底の柱まで留める",
+     "dx": 320,
+     "dy": -30
+    }
+   ],
+   "margin": 1.25
+  },
+  "done": {
+   "kind": "step",
+   "half": "R",
+   "show": [
+    "tray",
+    "holder",
+    "board",
+    "grid",
+    "bezel",
+    "switch",
+    "keycap",
+    "plate",
+    "plateScrew",
+    "ball",
+    "acryl",
+    "cover",
+    "coverScrew"
+   ],
+   "view": [
+    -0.2,
+    -0.75,
+    0.9
+   ]
+  }
+ }
+}

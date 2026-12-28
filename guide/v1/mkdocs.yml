@@ -12,7 +12,7 @@ nav:
   - はんだ付けの基本: soldering.md
   - 組み立て:
       - 0. 用意するもの: parts.md
-      - 1. ケースを頼む: case-order.md
+      - 1. ケースを発注する: case-order.md
       - 2. ダイオードとソケットを付ける: diodes.md
       - 3. トラックボールケースとセンサー基板（右）: trackball.md
       - 4. ケースに入れる前の確認: precheck.md
