@@ -1,6 +1,6 @@
 // 選んだ内容。 URL の # に短く入れて共有する（`codec.js`）。
 import {ACRYL_COLORS, BALL_COLORS, KEYCAP_COLORS, LEG_ORDER, PARTS} from './options.js';
-import {decode, encode} from './codec.js';
+import {pack, unpack} from './codec.js';
 
 export function freshHalf(palette) {
   const body = palette.default.body, cover = palette.default.cover;
@@ -25,14 +25,16 @@ export class Choice {
   }
 
   // 読めた所だけ入れて、残りは初期値のまま
-  load(hash) {
-    const v = decode(hash.slice(1), this.palette);
+  async load(hash) {
+    const v = await unpack(hash.slice(1), this.palette);
     for (const h of this.halves) Object.assign(this.sel[h], v[h]);
   }
 
-  save() {
-    const code = encode(this.sel, freshHalf(this.palette), this.palette);
-    history.replaceState(null, '', code ? `#${code}` : location.pathname + location.search);
+  // URL の # を今の選択にする。 縮めるのは非同期なので、続けて変えたときは最後の 1 回だけ書く
+  async save() {
+    const turn = (this.saving = (this.saving || 0) + 1);
+    const code = await pack(this.sel, freshHalf(this.palette), this.palette);
+    if (turn === this.saving) history.replaceState(null, '', code ? `#${code}` : location.pathname + location.search);
   }
 
   partInfo(key = this.part) { return PARTS.find((p) => p.key === key); }

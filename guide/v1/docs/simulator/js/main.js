@@ -40,7 +40,7 @@ const stacked = innerWidth < innerHeight;
 const halves = build(assets, stage.scene, {stacked});
 stage.finish(floorMaterial());
 const choice = new Choice(catalog.halves, catalog.palette);
-choice.load(location.hash);
+await choice.load(location.hash);
 if (choice.partInfo(query.get('part'))) choice.part = query.get('part');
 if (['both', ...catalog.halves].includes(query.get('side'))) choice.side = query.get('side');
 if (catalog.halves.includes(query.get('only'))) choice.side = query.get('only');

@@ -1,5 +1,5 @@
 // 共有。 開いたときの絵を 1 枚撮り、端末の共有・X への投稿・画像の保存・URL のコピーに使う。
-// X の投稿の画面へは画像を渡せないので、画像をコピーしてから開き、貼り付けてもらう。
+// X の投稿の画面へは画像を渡せないので、画像をコピーしてから投稿の画面を開き、貼り付けてもらう。
 import {el} from './dock.js';
 
 const SHARE_TEXT = 'TTY-X TYPE-02 を自分の色にしてみた';
@@ -33,7 +33,7 @@ export function bindShare(root, {choice, snapshot}) {
   const file = () => new File([shot], FILE_NAME, {type: 'image/png'});
   const close = () => { $('#share').hidden = true; };
   $('#open-share').onclick = async () => {
-    choice.save();
+    await choice.save();
     shot = await snapshot();
     $('#share-preview').src = URL.createObjectURL(shot);
     $('#share-native').hidden = !navigator.canShare?.({files: [file()]});
@@ -43,9 +43,11 @@ export function bindShare(root, {choice, snapshot}) {
   $('#share').onclick = (e) => { if (e.target.id === 'share') close(); };
   $('#share-native').onclick = () => navigator.share({files: [file()], text: SHARE_TEXT, url: location.href}).catch(() => {});
   $('#share-x').onclick = async () => {
-    const tab = open('about:blank', '_blank');   // 待つ前に開く（あとで開くとポップアップとして止められる）
-    const copied = await copyImage(shot);
-    if (tab) tab.location.href = intent(location.href);
+    // コピーはページに焦点があるうちに始め、投稿の画面はすぐ開く（待ってから開くとポップアップとして止められ、
+    // 先に空のタブを開くと焦点が移ってコピーが止まる）
+    const copying = copyImage(shot);
+    open(intent(location.href), '_blank', 'noopener');
+    const copied = await copying;
     toast(root, copied ? '画像をコピーしました。投稿の欄に貼り付けてください（⌘V・Ctrl+V）' : '画像を保存して、投稿に添えてください');
   };
   $('#save-image').onclick = () => {
