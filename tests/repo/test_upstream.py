@@ -74,7 +74,7 @@ def test_キーボードの側は_kbで差し込み_userはキーマップに残
 
 def _text_files() -> list[Path]:
     me = Path(__file__).resolve()
-    skip = (".md", ".png", ".jpg", ".uf2")
+    skip = (".md", ".png", ".jpg", ".uf2", ".glb")
     return [p for p in tracked() if p.resolve() != me and not p.name.endswith(skip)]
 
 

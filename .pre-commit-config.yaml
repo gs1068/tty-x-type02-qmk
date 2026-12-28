@@ -19,6 +19,8 @@ repos:
         args: ["--fix=lf"]
       - id: check-added-large-files
         args: ["--maxkb=512"]
+        # シミュレーターの形（設計のリポジトリの task catalog が書く・見た目だけ）は詰めても 512 KB を超える
+        exclude: ^guide/v[0-9]+/docs/simulator/assets/
       - id: detect-private-key
 
   - repo: https://github.com/rhysd/actionlint

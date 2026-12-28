@@ -10,9 +10,6 @@
 build/
 site/
 
-# 見積りシミュレーターの素材（ケースの形が入る・設計のリポジトリの task catalog が書く）
-guide/v*/docs/simulator/assets/
-
 compile_commands.json
 .clangd/
 .cache/
