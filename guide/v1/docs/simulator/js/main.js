@@ -1,4 +1,4 @@
-// 色と刻印のシミュレーター。 単位 mm、z が上。 ?part=mark&side=L&view=below&explode=1 で始めの選択、
+// シミュレーター。 単位 mm、z が上。 ?part=mark&side=L&view=below&explode=1 で始めの選択、
 // ?pt=0・?spp=N は確かめるとき用、?shot=1&only=R&keep=… は撮影用（`shot.js`）。
 import * as THREE from 'three';
 import {loadAssets} from './assets.js';
