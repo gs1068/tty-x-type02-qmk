@@ -45,13 +45,13 @@ function aim(stage, made, fig) {
 }
 
 THREE.DefaultLoadingManager.onProgress = (_, done, total) => { $('#loading i').style.width = `${(done / total) * 100}%`; };
-const name = new URLSearchParams(location.search).get('fig');
-const [assets, figures] = await Promise.all([loadAssets(), fetch('figures.json').then((r) => r.json())]);
+// ?assets=<場所> で素材を差し替える（ガイドの絵は設計の全部の形で撮る・tools/guide_shots.mjs）
+const query = new URLSearchParams(location.search), name = query.get('fig');
+const [assets, figures] = await Promise.all([loadAssets(query.get('assets') || undefined), fetch('figures.json').then((r) => r.json())]);
 const fig = figures.figures[name];
 if (!fig) throw new Error(`figures.json に ${name} が無い`);
 const stage = new Stage($('#c'), {trace: false});
 const halves = build(assets, stage.scene);
-for (const h of Object.values(halves)) h.group.position.set(0, 0, 0);
 await paint(halves, assets, {...figures.colors, ...fig.colors});
 const made = (fig.kind === 'lineup' ? lineup : step)(stage.scene, halves, assets, fig);
 stage.finish(floorMaterial());

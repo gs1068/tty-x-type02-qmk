@@ -68,6 +68,16 @@ export const FIXED = {
   led: physical({color: '#ece9df', roughness: 0.45}),
 };
 
+// ビルドガイドの図だけが足す部品（組み上がりの中・catalog.json の extras の look）
+export const EXTRA_LOOKS = {
+  socket: physical({color: '#e9e6dc', roughness: 0.55}),
+  connector: physical({color: '#f1ede2', roughness: 0.5}),
+  pcb: FIXED.mask,
+  parts: FIXED.package,
+  ffc: physical({color: '#c9a45a', roughness: 0.4, metalness: 0.2, side: THREE.DoubleSide}),
+  metal: FIXED.screw,
+};
+
 const GREEN_OVER_RED = 1.15;
 const GREEN_OVER_BLUE = 1.05;
 const COPPER_GREEN_MIN = 0.1;

@@ -17,11 +17,17 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-// ガイドの docs/ を配る（撮るあいだだけ）
+// 図の素材（設計のリポジトリの task guide:assets が書く・全部の形で公開しない）。 /guide-assets/ で配る
+const GUIDE_ASSETS = resolve(process.env.KBD_GUIDE_ASSETS || join(import.meta.dirname, '..', '..', 'tty-x-type02', 'build', 'guide', 'assets'));
+const PRIVATE = '/guide-assets/';
+
+// ガイドの docs/ と図の素材を配る（撮るあいだだけ）
 function serve() {
   const server = createServer((req, res) => {
-    const path = normalize(join(DOCS, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-    if (!path.startsWith(DOCS) || !existsSync(path)) return res.writeHead(404).end();
+    const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    const [root, rest] = url.startsWith(PRIVATE) ? [GUIDE_ASSETS, url.slice(PRIVATE.length)] : [DOCS, url];
+    const path = normalize(join(root, rest));
+    if (!path.startsWith(root) || !existsSync(path)) return res.writeHead(404).end();
     res.writeHead(200, {'content-type': TYPES[extname(path)] || 'application/octet-stream'});
     createReadStream(path).pipe(res);
   });
@@ -76,7 +82,7 @@ async function shoot(base, shot) {
   await tab.send('Network.setCacheDisabled', {cacheDisabled: true});   // 前に読んだ古い素材や JS で撮らない
   await tab.send('Page.bringToFront');
   await tab.send('Emulation.setDeviceMetricsOverride', {width: w, height: h, deviceScaleFactor: 1, mobile: false});
-  await tab.send('Page.navigate', {url: `${base}/simulator/${shot.page || 'index.html'}?${shot.query}#${shot.hash || ''}`});
+  await tab.send('Page.navigate', {url: `${base}/simulator/${shot.page || 'index.html'}?${shot.query}${shot.page ? `&assets=${PRIVATE}` : ''}#${shot.hash || ''}`});
   await waitReady(tab.send);
   const jpeg = shot.out.endsWith('.jpg');
   const png = await tab.send('Page.captureScreenshot', jpeg ? {format: 'jpeg', quality: JPEG_QUALITY} : {format: 'png'});
@@ -88,6 +94,7 @@ async function shoot(base, shot) {
 
 const {shots} = JSON.parse(readFileSync(join(GUIDE, 'shots.json'), 'utf8'));
 if (!existsSync(join(DOCS, 'simulator', 'assets', 'catalog.json'))) throw new Error('素材が無い（設計のリポジトリで task catalog）');
+if (!existsSync(join(GUIDE_ASSETS, 'catalog.json'))) throw new Error(`図の素材が無い: ${GUIDE_ASSETS}（設計のリポジトリで task guide:assets・KBD_GUIDE_ASSETS で場所を指す）`);
 const server = await serve(), chrome = await launch();
 try {
   // ONLY=kit,ffc で、出力の名前にその語を含む絵だけ撮る（図を直しているとき）

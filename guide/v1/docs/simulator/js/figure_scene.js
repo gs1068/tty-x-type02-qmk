@@ -107,20 +107,29 @@ function addArrows(group, half, name, dz, assets) {
   // 部品は浮かせた高さで向きが分かるので矢印を付けない（縁の外に立てると宙に浮いて見える）
 }
 
-export function step(scene, halves, assets, fig) {
-  const half = halves[fig.half], lift = fig.lift || {};
-  for (const [k, h] of Object.entries(halves)) if (k !== fig.half) scene.remove(h.group);
-  const show = new Set([...fig.show, ...Object.keys(lift)]);
-  for (const [name, g] of Object.entries(half.layers)) {
+// 層を選んで浮かせる。 half を書かない図は、左右を並べたまま（表紙など）
+function showLayers(h, show, lift) {
+  for (const [name, g] of Object.entries(h.layers)) {
     g.visible = show.has(name);
     g.position.z = lift[name] || 0;
   }
-  half.group.updateMatrixWorld(true);
+  h.group.updateMatrixWorld(true);
+}
+
+export function step(scene, halves, assets, fig) {
+  const lift = fig.lift || {}, show = new Set([...fig.show, ...Object.keys(lift)]);
+  const shown = fig.half ? {[fig.half]: halves[fig.half]} : halves;
+  for (const [k, h] of Object.entries(halves)) {
+    if (!shown[k]) scene.remove(h.group);
+    else if (fig.half) h.group.position.set(0, 0, 0);
+  }
+  for (const h of Object.values(shown)) showLayers(h, show, lift);
+  const half = halves[fig.half || assets.catalog.ball_half];
   const arrows = new THREE.Group();
-  for (const [name, dz] of Object.entries(lift)) if (!fig.still?.includes(name)) addArrows(arrows, half, name, dz, assets);
+  for (const [name, dz] of Object.entries(lift)) addArrows(arrows, half, name, dz, assets);
   scene.add(arrows);
   const ctx = {half, assets, lift};
-  const box = visibleBox({[half.half]: half}).union(new THREE.Box3().setFromObject(arrows));
+  const box = visibleBox(shown).union(new THREE.Box3().setFromObject(arrows));
   const notes = (fig.notes || []).map((n) => ({...n, at: anchorOf(n.at, ctx)}));
   return {box, notes, anchor: (a) => anchorOf(a, ctx)};
 }

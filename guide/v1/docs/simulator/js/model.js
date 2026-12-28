@@ -1,7 +1,7 @@
 // 左右の半体を組み、選んだ内容で塗る。 色を変えても材質は差し替えず値だけ書き換える（パストレースが形を読み直さない）。
 import * as THREE from 'three';
 import {ACRYL_COLORS, BALL_COLORS, INKS, KEYCAP_COLORS, LED_COLORS, swatchOf} from './options.js';
-import {ANODIZE_LOOK, FIXED, acrylic, anodized, ball, keycap, resin} from './materials.js';
+import {ANODIZE_LOOK, EXTRA_LOOKS, FIXED, acrylic, anodized, ball, keycap, resin} from './materials.js';
 import {boardPart, boxUV, mesh, placeBoard, screw} from './shapes.js';
 import {markCanvas} from './engrave.js';
 
@@ -42,7 +42,7 @@ export function screwLayer(s, z, holderShaft) {
 
 class Half {
   constructor(half, assets, stacked) {
-    const {cad, catalog, geo, board, parts} = assets, d = cad[half];
+    const {cad, catalog, geo, board, diodes, parts} = assets, d = cad[half];
     this.half = half;
     this.d = d;
     this.group = new THREE.Group();
@@ -54,6 +54,9 @@ class Half {
     this.add('acryl', mesh(geo[`${half}_cover_acryl`], acrylic()), 'acryl').castShadow = false;
     const pcb = this.layer('board');
     pcb.add(placeBoard(board[half], d.sheet, cad.z.pcb_top));
+    if (diodes?.[half]) this.layer('diode').add(placeBoard(diodes[half], d.sheet, cad.z.pcb_top));
+    // ビルドガイドの図の素材だけにある、組み上がりの中の部品（センサー基板・FFC・ベアリングなど）
+    for (const x of catalog.extras?.[half] || []) this.layer(x.layer).add(mesh(geo[x.name], EXTRA_LOOKS[x.look]));
     this.ledMaterial = FIXED.led.clone();
     for (const p of catalog.board_parts[half]) boardPart(pcb, parts[p.name], p.kind, d.sheet, cad.z.pcb_top - catalog.pcb_t, p.kind === 'led' ? this.ledMaterial : undefined);
     for (const s of catalog.screws[half]) screw(this.layer(screwLayer(s, cad.z, catalog.holder_screw)), s);
@@ -77,7 +80,7 @@ class Half {
 
   // 分解図: t = 0 で組んだ形、1 で層を LIFT だけ持ち上げた形
   explode(t) {
-    for (const [name, g] of Object.entries(this.layers)) g.position.z = LIFT[name] * t;
+    for (const [name, g] of Object.entries(this.layers)) g.position.z = (LIFT[name] || 0) * t;
   }
 
   keys(geo, at) {
